@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ArrowRight, BookOpen, Shield, Zap, CreditCard, Plug2, AlertTriangle, Lock, HelpCircle } from 'lucide-react';
+import { iconSize } from '@/lib/icons';
 
 interface Category {
   id: string;
@@ -60,7 +61,7 @@ export function CategoryCards({ categories }: CategoryCardsProps) {
                       className="flex-shrink-0 w-12 h-12 rounded-lg flex items-center justify-center mx-auto bg-canvas-warm border border-border"
                       style={{ transition: 'background-color 200ms ease, border-color 200ms ease' }}
                     >
-                      <Icon className="h-6 w-6 text-foreground" aria-hidden="true" />
+                      <Icon className={`${iconSize.lg} text-foreground`} aria-hidden="true" />
                     </div>
                     <h3 className="mt-3 font-medium text-sm text-foreground group-hover:text-foreground/70 transition-colors line-clamp-1">
                       {category.name}

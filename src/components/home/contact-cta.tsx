@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Headphones, Mail, Clock } from 'lucide-react';
+import { iconSize } from '@/lib/icons';
 
 export function ContactCTA() {
   return (
@@ -14,7 +15,7 @@ export function ContactCTA() {
           <CardContent className="p-8 sm:p-12 text-center">
             <div className="flex justify-center mb-6">
               <div className="w-14 h-14 rounded-[10px] flex items-center justify-center bg-surface border border-border">
-                <Headphones className="h-7 w-7 text-foreground" aria-hidden="true" />
+                <Headphones className={`${iconSize.xl} text-foreground`} aria-hidden="true" />
               </div>
             </div>
             <h2
@@ -37,21 +38,21 @@ export function ContactCTA() {
             <div className="grid grid-cols-3 gap-6 text-center text-sm">
               <div>
                 <div className="flex items-center justify-center gap-1 text-text-muted mb-1.5">
-                  <Clock className="h-4 w-4" aria-hidden="true" />
+                  <Clock className={iconSize.sm} aria-hidden="true" />
                 </div>
                 <p className="font-medium text-foreground">Typical response</p>
                 <p className="text-text-muted">Under 24 hours</p>
               </div>
               <div>
                 <div className="flex items-center justify-center gap-1 text-text-muted mb-1.5">
-                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  <Mail className={iconSize.sm} aria-hidden="true" />
                 </div>
                 <p className="font-medium text-foreground">Email support</p>
                 <p className="text-text-muted">Available 24/7</p>
               </div>
               <div>
                 <div className="flex items-center justify-center gap-1 text-text-muted mb-1.5">
-                  <Headphones className="h-4 w-4" aria-hidden="true" />
+                  <Headphones className={iconSize.sm} aria-hidden="true" />
                 </div>
                 <p className="font-medium text-foreground">Priority for</p>
                 <p className="text-text-muted">Pro customers</p>

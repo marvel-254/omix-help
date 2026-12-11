@@ -8,6 +8,7 @@ import { RecentlyUpdated } from '@/components/home/recently-updated';
 import { ContactCTA } from '@/components/home/contact-cta';
 import { Building2, MessageSquare, Globe } from 'lucide-react';
 import Link from 'next/link';
+import { iconSize } from '@/lib/icons';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { notFound } from 'next/navigation';
@@ -154,7 +155,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <div className="flex flex-col md:flex-row md:items-center gap-8 mb-10">
             <div className="flex items-center gap-4">
               <div className="w-14 h-14 rounded-[10px] flex items-center justify-center bg-canvas-warm border border-border">
-                <Icon className="h-7 w-7 text-foreground" aria-hidden="true" />
+                <Icon className={`${iconSize.xl} text-foreground`} aria-hidden="true" />
               </div>
               <div>
                 <h1 className="text-[44px] sm:text-[56px] font-medium tracking-[-0.04em] leading-[1.1]" style={{ fontFamily: 'var(--font-serif)' }}>

@@ -6,6 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Clock, ArrowRight, RefreshCw } from 'lucide-react';
 import { formatDate } from '@/lib/utils';
+import { iconSize } from '@/lib/icons';
 
 interface RecentlyUpdatedArticle {
   id: string;
@@ -67,12 +68,12 @@ export function RecentlyUpdated({ articles }: RecentlyUpdatedProps) {
                   )}
                   <div className="flex items-center justify-between text-xs text-text-muted">
                     <span className="flex items-center gap-1">
-                      <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                      <RefreshCw className={iconSize.sm} aria-hidden="true" />
                       Updated {article.updatedAt ? formatDate(article.updatedAt) : 'Unknown date'}
                     </span>
                     <span className="text-sm font-medium text-foreground group-hover:opacity-70 transition-opacity flex items-center gap-1">
                       Read article
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                      <ArrowRight className={`${iconSize.sm} transition-transform group-hover:translate-x-0.5`} aria-hidden="true" />
                     </span>
                   </div>
                 </CardContent>

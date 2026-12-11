@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Clock, Eye, ArrowRight } from 'lucide-react';
+import { iconSize } from '@/lib/icons';
 
 interface Article {
   id: string;
@@ -70,17 +71,17 @@ export function PopularArticles({ articles }: PopularArticlesProps) {
                   <div className="flex items-center justify-between text-xs text-text-muted">
                     <div className="flex items-center gap-4">
                       <span className="flex items-center gap-1">
-                        <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                        <Clock className={iconSize.sm} aria-hidden="true" />
                         {article.readingTime} min read
                       </span>
                       <span className="flex items-center gap-1">
-                        <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                        <Eye className={iconSize.sm} aria-hidden="true" />
                         {article.viewCount.toLocaleString()} views
                       </span>
                     </div>
                     <span className="text-sm font-medium text-foreground group-hover:opacity-70 transition-opacity flex items-center gap-1">
                       Read article
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                      <ArrowRight className={`${iconSize.sm} transition-transform group-hover:translate-x-0.5`} aria-hidden="true" />
                     </span>
                   </div>
                 </CardContent>

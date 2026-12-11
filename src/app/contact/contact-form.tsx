@@ -8,6 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent } from '@/components/ui/card';
 import { Loader2, Mail, Paperclip, X } from 'lucide-react';
+import { iconSize } from '@/lib/icons';
 
 const issueCategories = [
   { value: 'technical', label: 'Technical problem' },
@@ -145,7 +146,7 @@ export function ContactForm() {
         <div className="max-w-2xl mx-auto">
           <div className="text-center mb-12">
             <div className="w-14 h-14 rounded-[10px] flex items-center justify-center mx-auto mb-6 bg-canvas-warm border border-border">
-              <Mail className="h-7 w-7 text-foreground" aria-hidden="true" />
+              <Mail className={`${iconSize.xl} text-foreground`} aria-hidden="true" />
             </div>
             <h1 className="text-[44px] sm:text-[56px] font-medium tracking-[-0.04em] leading-[1.1] mb-4" style={{ fontFamily: 'var(--font-serif)' }}>
               Contact Support
@@ -279,7 +280,7 @@ export function ContactForm() {
                       onClick={() => document.getElementById('attachment')?.click()}
                       className="text-sm text-foreground hover:opacity-70 transition-opacity flex items-center justify-center gap-1"
                     >
-                      <Paperclip className="h-4 w-4" aria-hidden="true" />
+                      <Paperclip className={iconSize.sm} aria-hidden="true" />
                       {attachment ? attachment.name : 'Click to upload or drag and drop'}
                     </button>
                     <p className="text-xs text-text-muted mt-2">
@@ -294,7 +295,7 @@ export function ContactForm() {
                           className="text-text-muted hover:text-foreground transition-colors"
                           aria-label="Remove attachment"
                         >
-                          <X className="h-4 w-4" />
+                          <X className={iconSize.sm} />
                         </button>
                       </div>
                     )}
@@ -309,7 +310,7 @@ export function ContactForm() {
                 >
                   {isSubmitting ? (
                     <>
-                      <Loader2 className="h-5 w-5 mr-2 animate-spin" aria-hidden="true" />
+                      <Loader2 className={`${iconSize.md} mr-2 animate-spin`} aria-hidden="true" />
                       Submitting...
                     </>
                   ) : (

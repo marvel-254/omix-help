@@ -4,6 +4,7 @@ import * as React from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Search, X } from 'lucide-react';
+import { iconSize } from '@/lib/icons';
 
 interface SearchSuggestion {
   id: string;
@@ -108,7 +109,7 @@ export function Hero() {
           <form onSubmit={handleSubmit} className="relative max-w-2xl mx-auto" role="search">
             <div className="relative">
               <Search
-                className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-text-muted"
+                className={`absolute left-4 top-1/2 -translate-y-1/2 ${iconSize.md} text-text-muted`}
                 aria-hidden="true"
               />
               <Input
@@ -134,7 +135,7 @@ export function Hero() {
                   onClick={clearSearch}
                   aria-label="Clear search"
                 >
-                  <X className="h-4 w-4" />
+                  <X className={iconSize.sm} />
                 </Button>
               )}
               <Button
@@ -143,7 +144,7 @@ export function Hero() {
                 className="absolute right-2 top-1/2 -translate-y-1/2 h-10 w-10 rounded-[var(--radius-input)]"
                 aria-label="Search"
               >
-                <Search className="h-5 w-5" aria-hidden="true" />
+                <Search className={iconSize.md} aria-hidden="true" />
               </Button>
             </div>
 

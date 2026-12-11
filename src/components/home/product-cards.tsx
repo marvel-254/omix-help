@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ArrowRight, Building2, MessageSquare, Globe } from 'lucide-react';
+import { iconSize } from '@/lib/icons';
 
 interface Product {
   id: string;
@@ -57,7 +58,7 @@ export function ProductCards({ products }: ProductCardsProps) {
                         className="flex-shrink-0 w-12 h-12 rounded-lg flex items-center justify-center bg-canvas-warm border border-border"
                         style={{ transition: 'background-color 200ms ease, border-color 200ms ease' }}
                       >
-                        <Icon className="h-6 w-6 text-foreground" aria-hidden="true" />
+                        <Icon className={`${iconSize.lg} text-foreground`} aria-hidden="true" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <h3 className="font-medium text-lg text-foreground tracking-[-0.01em]">
@@ -76,7 +77,7 @@ export function ProductCards({ products }: ProductCardsProps) {
                     <div className="mt-5 flex items-center justify-end">
                       <span className="text-sm font-medium text-foreground group-hover:opacity-70 transition-opacity flex items-center gap-1">
                         Browse
-                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                        <ArrowRight className={`${iconSize.sm} transition-transform group-hover:translate-x-0.5`} aria-hidden="true" />
                       </span>
                     </div>
                   </CardContent>

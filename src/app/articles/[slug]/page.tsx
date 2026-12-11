@@ -12,6 +12,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { formatDate } from '@/lib/utils';
 import { cookies } from 'next/headers';
+import { iconSize } from '@/lib/icons';
 
 interface ArticlePageProps {
   params: Promise<{ slug: string }>;
@@ -175,7 +176,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           <nav aria-label="Breadcrumb" className="flex items-center flex-wrap gap-1 text-sm text-text-muted mb-8">
             {breadcrumbList.map((item, index) => (
               <span key={index} className="flex items-center gap-1">
-                {index > 0 && <ChevronRight className="h-3 w-3" aria-hidden="true" />}
+                {index > 0 && <ChevronRight className={iconSize.xs} aria-hidden="true" />}
                 {item.href ? (
                   <Link
                     href={item.href}
@@ -209,22 +210,22 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
             <div className="flex flex-wrap items-center gap-4 text-sm text-text-muted border-t border-border pt-6">
               <span className="flex items-center gap-1">
-                <Clock className="h-4 w-4" aria-hidden="true" />
+                <Clock className={iconSize.sm} aria-hidden="true" />
                 {article.readingTime} min read
               </span>
               <span className="flex items-center gap-1">
-                <Eye className="h-4 w-4" aria-hidden="true" />
+                <Eye className={iconSize.sm} aria-hidden="true" />
                 {Number(viewCount[0]?.count || 0).toLocaleString()} views
               </span>
               {article.publishedAt && (
                 <span className="flex items-center gap-1">
-                  <RefreshCw className="h-4 w-4" aria-hidden="true" />
+                  <RefreshCw className={iconSize.sm} aria-hidden="true" />
                   Published {formatDate(article.publishedAt)}
                 </span>
               )}
               {article.updatedAt && article.publishedAt && article.updatedAt > article.publishedAt && (
                 <span className="flex items-center gap-1">
-                  <RefreshCw className="h-4 w-4" aria-hidden="true" />
+                  <RefreshCw className={iconSize.sm} aria-hidden="true" />
                   Updated {formatDate(article.updatedAt)}
                 </span>
               )}
@@ -267,7 +268,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 className="flex-1"
                 aria-label="Mark as helpful"
               >
-                <ThumbsUp className="h-5 w-5 mr-2" aria-hidden="true" />
+                <ThumbsUp className={`${iconSize.md} mr-2`} aria-hidden="true" />
                 Yes, helpful
               </Button>
               <Button
@@ -276,7 +277,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 className="flex-1"
                 aria-label="Mark as not helpful"
               >
-                <ThumbsDown className="h-5 w-5 mr-2" aria-hidden="true" />
+                <ThumbsDown className={`${iconSize.md} mr-2`} aria-hidden="true" />
                 No, not helpful
               </Button>
             </div>

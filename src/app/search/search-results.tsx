@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Search, X, ArrowRight, Loader2, Filter, ChevronDown, ChevronUp, Clock, Eye } from 'lucide-react';
 import Link from 'next/link';
+import { iconSize } from '@/lib/icons';
 
 interface ArticleResult {
   id: string;
@@ -109,7 +110,7 @@ export function SearchResults({ initialQuery, initialResults, initialProducts, i
       <div className="container-homepage">
         <form onSubmit={handleSearch} className="mb-12">
           <div className="relative max-w-3xl mx-auto">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-text-muted" aria-hidden="true" />
+            <Search className={`absolute left-4 top-1/2 -translate-y-1/2 ${iconSize.md} text-text-muted`} aria-hidden="true" />
             <Input
               type="search"
               placeholder="Search articles, guides, and documentation..."
@@ -128,11 +129,11 @@ export function SearchResults({ initialQuery, initialResults, initialProducts, i
                 onClick={() => setQuery('')}
                 aria-label="Clear search"
               >
-                <X className="h-4 w-4" />
+                <X className={iconSize.sm} />
               </Button>
             )}
             <Button type="submit" variant="primary" className="absolute right-2 top-1/2 -translate-y-1/2 h-10 w-10" aria-label="Search">
-              <Search className="h-5 w-5" aria-hidden="true" />
+              <Search className={iconSize.md} aria-hidden="true" />
             </Button>
           </div>
         </form>
@@ -144,7 +145,7 @@ export function SearchResults({ initialQuery, initialResults, initialProducts, i
               <Badge variant="secondary" className="gap-1.5">
                 <span>Product: {products.find(p => p.id === selectedProduct)?.name}</span>
                 <button onClick={() => handleFilterChange('product', null)} aria-label="Remove product filter">
-                  <X className="h-3 w-3" />
+                  <X className={iconSize.xs} />
                 </button>
               </Badge>
             )}
@@ -152,7 +153,7 @@ export function SearchResults({ initialQuery, initialResults, initialProducts, i
               <Badge variant="secondary" className="gap-1.5">
                 <span>Category: {categories.find(c => c.id === selectedCategory)?.name}</span>
                 <button onClick={() => handleFilterChange('category', null)} aria-label="Remove category filter">
-                  <X className="h-3 w-3" />
+                  <X className={iconSize.xs} />
                 </button>
               </Badge>
             )}
@@ -175,7 +176,7 @@ export function SearchResults({ initialQuery, initialResults, initialProducts, i
                     onClick={() => setShowFilters(!showFilters)}
                     aria-expanded={showFilters}
                   >
-                    {showFilters ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                    {showFilters ? <ChevronUp className={iconSize.sm} /> : <ChevronDown className={iconSize.sm} />}
                   </Button>
                 </div>
                 <div className={showFilters ? 'block' : 'hidden'}>
@@ -204,7 +205,7 @@ export function SearchResults({ initialQuery, initialResults, initialProducts, i
                     onClick={() => setShowFilters(!showFilters)}
                     aria-expanded={showFilters}
                   >
-                    {showFilters ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                    {showFilters ? <ChevronUp className={iconSize.sm} /> : <ChevronDown className={iconSize.sm} />}
                   </Button>
                 </div>
                 <div className={showFilters ? 'block' : 'hidden'}>
@@ -228,14 +229,14 @@ export function SearchResults({ initialQuery, initialResults, initialProducts, i
           <main className="flex-1">
             {isLoading && (
               <div className="flex items-center justify-center py-12">
-                <Loader2 className="h-8 w-8 animate-spin text-text-muted" aria-hidden="true" />
+                <Loader2 className={`${iconSize['2xl']} animate-spin text-text-muted`} aria-hidden="true" />
                 <span className="sr-only">Searching...</span>
               </div>
             )}
 
             {!isLoading && results.length === 0 && (
               <div className="text-center py-16">
-                <Search className="h-12 w-12 text-text-muted mx-auto mb-4" aria-hidden="true" />
+                <Search className={`${iconSize.xl} text-text-muted mx-auto mb-4`} aria-hidden="true" />
                 <h3 className="text-[20px] font-medium text-foreground mb-3" style={{ fontFamily: 'var(--font-serif)' }}>
                   No results found
                 </h3>
@@ -283,17 +284,17 @@ export function SearchResults({ initialQuery, initialResults, initialProducts, i
                           <div className="flex items-center justify-between text-xs text-text-muted">
                             <div className="flex items-center gap-4">
                               <span className="flex items-center gap-1">
-                                <Clock className="h-3 w-3" aria-hidden="true" />
+                                <Clock className={iconSize.sm} aria-hidden="true" />
                                 {article.readingTime} min read
                               </span>
                               <span className="flex items-center gap-1">
-                                <Eye className="h-3 w-3" aria-hidden="true" />
+                                <Eye className={iconSize.sm} aria-hidden="true" />
                                 {article.viewCount.toLocaleString()} views
                               </span>
                             </div>
                             <span className="text-sm font-medium text-foreground group-hover:opacity-70 transition-opacity flex items-center gap-1">
                               Read article
-                              <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                              <ArrowRight className={`${iconSize.sm} transition-transform group-hover:translate-x-0.5`} aria-hidden="true" />
                             </span>
                           </div>
                         </CardContent>
