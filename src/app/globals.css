@@ -81,6 +81,10 @@
   border-color: var(--color-border);
 }
 
+a {
+  color: var(--color-text);
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -93,12 +97,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
   font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   line-height: 1.6;
-}
-
-@theme inline {
-  --font-sans: var(--font-sans);
-  --font-serif: var(--font-serif);
-  --font-mono: var(--font-mono);
 }
 
 .container-homepage {

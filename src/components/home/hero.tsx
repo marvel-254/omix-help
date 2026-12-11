@@ -123,7 +123,6 @@ export function Hero() {
                 aria-label="Search help articles"
                 aria-autocomplete="list"
                 aria-controls="search-suggestions"
-                aria-expanded={suggestions.length > 0}
                 autoComplete="off"
               />
               {query && (
