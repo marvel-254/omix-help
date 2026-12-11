@@ -4,21 +4,21 @@ import * as React from 'react';
 import { cn } from '@/lib/utils';
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
-  variant?: 'default' | 'secondary' | 'destructive' | 'outline' | 'success' | 'warning';
+  variant?: 'secondary' | 'outline' | 'default' | 'destructive' | 'success' | 'warning' | 'red' | 'blue' | 'green' | 'yellow';
 }
 
-function Badge({ className, variant = 'default', ...props }: BadgeProps) {
+function Badge({ className, variant = 'secondary', ...props }: BadgeProps) {
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2',
+        'inline-flex items-center rounded-full border px-3 py-1 text-[11px] font-medium uppercase tracking-[0.05em] transition-colors',
         {
-          'border-transparent bg-accent-primary text-accent-foreground hover:bg-accent-primary/80': variant === 'default',
-          'border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80': variant === 'secondary',
-          'border-transparent bg-danger text-white hover:bg-danger/80': variant === 'destructive',
-          'text-foreground border-border': variant === 'outline',
-          'border-transparent bg-success text-white hover:bg-success/80': variant === 'success',
-          'border-transparent bg-warning text-white hover:bg-warning/80': variant === 'warning',
+          'border-border bg-canvas-warm text-text-muted': variant === 'secondary',
+          'border-border-strong bg-transparent text-foreground': variant === 'outline' || variant === 'default',
+          'border-transparent bg-[#FDEBEC] text-[#9F2F2D]': variant === 'destructive' || variant === 'red',
+          'border-transparent bg-[#E1F3FE] text-[#1F6C9F]': variant === 'blue',
+          'border-transparent bg-[#EDF3EC] text-[#346538]': variant === 'success' || variant === 'green',
+          'border-transparent bg-[#FBF3DB] text-[#956400]': variant === 'warning' || variant === 'yellow',
         },
         className
       )}

@@ -27,54 +27,56 @@ interface ProductCardsProps {
 
 export function ProductCards({ products }: ProductCardsProps) {
   return (
-    <section className="py-16 sm:py-20" aria-labelledby="products-heading">
+    <section className="section-spacing" aria-labelledby="products-heading">
       <div className="container-homepage">
-        <div className="flex items-center justify-between mb-10">
-          <h2 id="products-heading" className="text-[28px] sm:text-[36px] font-semibold tracking-tight">
+        <div className="flex items-baseline justify-between mb-8 sm:mb-10">
+          <h2
+            id="products-heading"
+            className="text-[32px] sm:text-[40px] font-medium tracking-[-0.03em] leading-[1.1]"
+            style={{ fontFamily: 'var(--font-serif)' }}
+          >
             Browse by Product
           </h2>
           <Link
             href="/products"
-            className="text-sm font-medium text-accent-primary hover:underline flex items-center gap-1"
+            className="text-sm font-medium text-text-muted hover:text-foreground transition-colors"
           >
-            View all products
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            View all
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {products.map((product) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {products.map((product, index) => {
             const Icon = productIcons[product.slug] || Building2;
             return (
-              <Link
-                key={product.id}
-                href={`/products/${product.slug}`}
-                className="group"
-              >
-                <Card className="h-full transition-shadow hover:shadow-md group-hover:border-accent-primary/50">
-                  <CardContent className="p-6">
+              <Link key={product.id} href={`/products/${product.slug}`} className="group reveal" style={{ '--index': index } as React.CSSProperties}>
+                <Card className="h-full border border-border rounded-[var(--radius-card)] bg-surface transition-all hover:shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:border-border-strong group-hover:border-foreground/10">
+                  <CardContent className="p-6 sm:p-8">
                     <div className="flex items-start gap-4">
-                      <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-accent-primary/10 flex items-center justify-center group-hover:bg-accent-primary/20 transition-colors">
-                        <Icon className="h-6 w-6 text-accent-primary" aria-hidden="true" />
+                      <div
+                        className="flex-shrink-0 w-12 h-12 rounded-lg flex items-center justify-center bg-canvas-warm border border-border"
+                        style={{ transition: 'background-color 200ms ease, border-color 200ms ease' }}
+                      >
+                        <Icon className="h-6 w-6 text-foreground" aria-hidden="true" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <h3 className="font-semibold text-lg text-foreground group-hover:text-accent-primary transition-colors">
+                        <h3 className="font-medium text-lg text-foreground tracking-[-0.01em]">
                           {product.name}
                         </h3>
-                        <p className="mt-1 text-sm text-secondary line-clamp-2">
+                        <p className="mt-1.5 text-sm text-text-muted leading-[1.5] line-clamp-2">
                           {product.description}
                         </p>
-                        <div className="mt-4 flex items-center gap-3">
-                          <Badge variant="secondary" className="text-xs">
+                        <div className="mt-4">
+                          <Badge variant="secondary" className="text-xs bg-canvas-warm text-text-muted">
                             {product.articleCount} articles
                           </Badge>
                         </div>
                       </div>
                     </div>
-                    <div className="mt-4 flex items-center justify-end">
-                      <span className="text-sm font-medium text-accent-primary group-hover:underline flex items-center gap-1">
-                        Browse documentation
-                        <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    <div className="mt-5 flex items-center justify-end">
+                      <span className="text-sm font-medium text-foreground group-hover:opacity-70 transition-opacity flex items-center gap-1">
+                        Browse
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                       </span>
                     </div>
                   </CardContent>

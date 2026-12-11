@@ -36,10 +36,12 @@ export default async function CategoriesPage() {
     }));
 
     return (
-      <div className="py-12 sm:py-16">
-        <div className="container-homepage mb-10">
-          <h1 className="text-[32px] sm:text-[40px] font-semibold tracking-tight mb-4">Browse Categories</h1>
-          <p className="text-lg text-secondary">
+      <div className="pt-12 sm:pt-16 pb-4">
+        <div className="container-homepage mb-8 sm:mb-10">
+          <h1 className="text-[44px] sm:text-[56px] font-medium tracking-[-0.04em] leading-[1.1] mb-4" style={{ fontFamily: 'var(--font-serif)' }}>
+            Browse Categories
+          </h1>
+          <p className="text-base text-text-muted leading-[1.6]">
             Find help articles organized by topic across all OMIX products.
           </p>
         </div>
@@ -49,10 +51,12 @@ export default async function CategoriesPage() {
   } catch (error) {
     console.error('Failed to load categories:', error);
     return (
-      <div className="py-12 sm:py-16">
-        <div className="container-homepage">
-          <h1 className="text-[32px] sm:text-[40px] font-semibold tracking-tight mb-4">Browse Categories</h1>
-          <p className="text-lg text-secondary">
+      <div className="pt-12 sm:pt-16 pb-4">
+        <div className="container-homepage mb-8 sm:mb-10">
+          <h1 className="text-[44px] sm:text-[56px] font-medium tracking-[-0.04em] leading-[1.1] mb-4" style={{ fontFamily: 'var(--font-serif)' }}>
+            Browse Categories
+          </h1>
+          <p className="text-base text-text-muted leading-[1.6]">
             Find help articles organized by topic across all OMIX products.
           </p>
         </div>

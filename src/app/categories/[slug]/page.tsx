@@ -74,22 +74,24 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     }));
 
     return (
-      <div className="py-12 sm:py-16">
+      <div className="pt-12 sm:pt-16 pb-4">
         <div className="container-homepage mb-12">
-          <div className="flex flex-col md:flex-row md:items-center gap-8 mb-8">
+          <div className="flex flex-col md:flex-row md:items-center gap-8 mb-10">
             <div>
-              <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-4" aria-label="Breadcrumb">
+              <nav className="flex items-center gap-2 text-sm text-text-muted mb-4" aria-label="Breadcrumb">
                 <Link href="/categories" className="hover:text-foreground transition-colors">Categories</Link>
                 <span aria-hidden="true">/</span>
                 <span className="font-medium text-foreground">{category.name}</span>
               </nav>
-              <h1 className="text-[32px] sm:text-[40px] font-semibold tracking-tight">{category.name}</h1>
-              {category.description && <p className="text-secondary mt-2">{category.description}</p>}
+              <h1 className="text-[44px] sm:text-[56px] font-medium tracking-[-0.04em] leading-[1.1]" style={{ fontFamily: 'var(--font-serif)' }}>
+                {category.name}
+              </h1>
+              {category.description && <p className="text-base text-text-muted mt-3 leading-[1.6] max-w-[50ch]">{category.description}</p>}
             </div>
             {category.productId && (
               <Link
                 href={`/products/${category.productSlug}`}
-                className="text-sm font-medium text-accent-primary hover:underline flex items-center gap-1 self-start md:self-center"
+                className="text-sm font-medium text-text-muted hover:text-foreground transition-colors flex items-center gap-1 self-start md:self-center"
               >
                 View product: {category.productName}
               </Link>
@@ -97,13 +99,13 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           </div>
         </div>
 
-        <section className="py-8" aria-labelledby="articles-heading">
-          <div className="container-homepage mb-6">
-            <h2 id="articles-heading" className="text-[24px] sm:text-[28px] font-semibold tracking-tight">
+        <section className="section-spacing" aria-labelledby="articles-heading">
+          <div className="container-homepage">
+            <h2 id="articles-heading" className="text-[32px] sm:text-[40px] font-medium tracking-[-0.03em] leading-[1.1] mb-8 sm:mb-10" style={{ fontFamily: 'var(--font-serif)' }}>
               Articles in {category.name}
             </h2>
+            <PopularArticles articles={formattedArticles} />
           </div>
-          <PopularArticles articles={formattedArticles} />
         </section>
 
         <ContactCTA />

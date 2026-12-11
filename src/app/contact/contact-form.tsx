@@ -140,55 +140,61 @@ export function ContactForm() {
   };
 
   return (
-    <div className="py-12 sm:py-16">
+    <div className="section-spacing">
       <div className="container-homepage">
         <div className="max-w-2xl mx-auto">
-          <div className="text-center mb-10">
-            <div className="w-16 h-16 rounded-full bg-accent-primary/10 flex items-center justify-center mx-auto mb-6">
-              <Mail className="h-8 w-8 text-accent-primary" aria-hidden="true" />
+          <div className="text-center mb-12">
+            <div className="w-14 h-14 rounded-[10px] flex items-center justify-center mx-auto mb-6 bg-canvas-warm border border-border">
+              <Mail className="h-7 w-7 text-foreground" aria-hidden="true" />
             </div>
-            <h1 className="text-[32px] sm:text-[40px] font-semibold tracking-tight mb-4">
+            <h1 className="text-[44px] sm:text-[56px] font-medium tracking-[-0.04em] leading-[1.1] mb-4" style={{ fontFamily: 'var(--font-serif)' }}>
               Contact Support
             </h1>
-            <p className="text-lg text-secondary">
+            <p className="text-base text-text-muted leading-[1.6] max-w-md mx-auto">
               Our support team is available to help you resolve issues and answer questions.
             </p>
           </div>
 
-          <Card>
+          <Card className="border border-border rounded-[var(--radius-card)] bg-surface">
             <CardContent className="p-6 sm:p-8">
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <Label htmlFor="name">Full name *</Label>
+                  <Label htmlFor="name" className="text-sm font-medium text-foreground mb-2 block">
+                    Full name <span className="text-text-muted font-normal">*</span>
+                  </Label>
                   <Input
                     id="name"
                     name="name"
                     type="text"
                     required
                     placeholder="Your full name"
-                    className="mt-2"
+                    className="mt-2 h-12"
                   />
                 </div>
 
                 <div>
-                  <Label htmlFor="email">Email address *</Label>
+                  <Label htmlFor="email" className="text-sm font-medium text-foreground mb-2 block">
+                    Email address <span className="text-text-muted font-normal">*</span>
+                  </Label>
                   <Input
                     id="email"
                     name="email"
                     type="email"
                     required
                     placeholder="you@example.com"
-                    className="mt-2"
+                    className="mt-2 h-12"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <Label htmlFor="product">Product</Label>
+                    <Label htmlFor="product" className="text-sm font-medium text-foreground mb-2 block">
+                      Product
+                    </Label>
                     <select
                       id="product"
                       name="product"
-                      className="mt-2 w-full border border-border rounded-[var(--radius-input)] px-3 py-2 text-sm bg-background focus:outline-none focus:ring-2 focus:ring-ring"
+                      className="mt-2 w-full border border-border rounded-[var(--radius-input)] px-3 py-2.5 text-sm bg-surface focus:outline-none focus:border-foreground focus:ring-0 h-12"
                     >
                       <option value="">Select a product (optional)</option>
                       <option value="aide">Aide</option>
@@ -199,12 +205,14 @@ export function ContactForm() {
                   </div>
 
                   <div>
-                    <Label htmlFor="category">Issue category *</Label>
+                    <Label htmlFor="category" className="text-sm font-medium text-foreground mb-2 block">
+                      Issue category <span className="text-text-muted font-normal">*</span>
+                    </Label>
                     <select
                       id="category"
                       name="category"
                       required
-                      className="mt-2 w-full border border-border rounded-[var(--radius-input)] px-3 py-2 text-sm bg-background focus:outline-none focus:ring-2 focus:ring-ring"
+                      className="mt-2 w-full border border-border rounded-[var(--radius-input)] px-3 py-2.5 text-sm bg-surface focus:outline-none focus:border-foreground focus:ring-0 h-12"
                     >
                       <option value="">Select category</option>
                       {issueCategories.map((cat) => (
@@ -217,33 +225,39 @@ export function ContactForm() {
                 </div>
 
                 <div>
-                  <Label htmlFor="subject">Subject *</Label>
+                  <Label htmlFor="subject" className="text-sm font-medium text-foreground mb-2 block">
+                    Subject <span className="text-text-muted font-normal">*</span>
+                  </Label>
                   <Input
                     id="subject"
                     name="subject"
                     type="text"
                     required
                     placeholder="Brief description of your issue"
-                    className="mt-2"
+                    className="mt-2 h-12"
                   />
                 </div>
 
                 <div>
-                  <Label htmlFor="description">Detailed description *</Label>
+                  <Label htmlFor="description" className="text-sm font-medium text-foreground mb-2 block">
+                    Detailed description <span className="text-text-muted font-normal">*</span>
+                  </Label>
                   <Textarea
                     id="description"
                     name="description"
                     required
                     placeholder="Describe your issue or question in detail. Include any error messages, steps to reproduce, or context that will help our team assist you."
-                    className="mt-2 min-h-[120px]"
+                    className="mt-2 min-h-[140px] resize-none"
                   />
                 </div>
 
                 <div>
-                  <Label htmlFor="attachment">Attachment (optional)</Label>
+                  <Label htmlFor="attachment" className="text-sm font-medium text-foreground mb-2 block">
+                    Attachment (optional)
+                  </Label>
                   <div
-                    className={`mt-2 border-2 border-dashed border-border rounded-[var(--radius-card)] p-6 text-center transition-colors ${
-                      dragActive ? 'border-accent-primary bg-accent-primary/5' : ''
+                    className={`mt-2 border-2 border-dashed rounded-[var(--radius-card)] p-6 text-center transition-colors ${
+                      dragActive ? 'border-foreground bg-canvas-warm' : 'border-border'
                     }`}
                     onDragOver={(e) => {
                       e.preventDefault();
@@ -263,12 +277,12 @@ export function ContactForm() {
                     <button
                       type="button"
                       onClick={() => document.getElementById('attachment')?.click()}
-                      className="text-sm text-accent-primary hover:underline"
+                      className="text-sm text-foreground hover:opacity-70 transition-opacity flex items-center justify-center gap-1"
                     >
-                      <Paperclip className="h-4 w-4 inline mr-1" aria-hidden="true" />
+                      <Paperclip className="h-4 w-4" aria-hidden="true" />
                       {attachment ? attachment.name : 'Click to upload or drag and drop'}
                     </button>
-                    <p className="text-xs text-muted-foreground mt-2">
+                    <p className="text-xs text-text-muted mt-2">
                       PNG, JPEG, PDF, or TXT (max 10MB)
                     </p>
                     {attachment && (
@@ -277,7 +291,7 @@ export function ContactForm() {
                         <button
                           type="button"
                           onClick={() => setAttachment(null)}
-                          className="text-muted-foreground hover:text-foreground"
+                          className="text-text-muted hover:text-foreground transition-colors"
                           aria-label="Remove attachment"
                         >
                           <X className="h-4 w-4" />

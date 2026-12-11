@@ -149,65 +149,69 @@ export default async function ProductPage({ params }: ProductPageProps) {
     const Icon = productIcons[product.slug] || Building2;
 
     return (
-      <div className="py-12 sm:py-16">
+      <div className="pt-12 sm:pt-16 pb-4">
         <div className="container-homepage mb-12">
-          <div className="flex flex-col md:flex-row md:items-center gap-8 mb-8">
+          <div className="flex flex-col md:flex-row md:items-center gap-8 mb-10">
             <div className="flex items-center gap-4">
-              <div className="w-16 h-16 rounded-lg bg-accent-primary/10 flex items-center justify-center">
-                <Icon className="h-8 w-8 text-accent-primary" aria-hidden="true" />
+              <div className="w-14 h-14 rounded-[10px] flex items-center justify-center bg-canvas-warm border border-border">
+                <Icon className="h-7 w-7 text-foreground" aria-hidden="true" />
               </div>
               <div>
-                <h1 className="text-[32px] sm:text-[40px] font-semibold tracking-tight">{product.name}</h1>
-                <p className="text-secondary mt-1">{product.description || 'Documentation and guides for this product.'}</p>
+                <h1 className="text-[44px] sm:text-[56px] font-medium tracking-[-0.04em] leading-[1.1]" style={{ fontFamily: 'var(--font-serif)' }}>
+                  {product.name}
+                </h1>
+                <p className="text-base text-text-muted mt-2 leading-[1.6] max-w-[45ch]">
+                  {product.description || 'Documentation and guides for this product.'}
+                </p>
               </div>
             </div>
-            <Link href="/products" className="text-sm font-medium text-accent-primary hover:underline flex items-center gap-1 self-start md:self-center">
+            <Link href="/products" className="text-sm font-medium text-text-muted hover:text-foreground transition-colors flex items-center gap-1 self-start md:self-center">
               ← Back to products
             </Link>
           </div>
         </div>
 
         {formattedFeatured.length > 0 && (
-          <section className="py-8" aria-labelledby="featured-heading">
-            <div className="container-homepage mb-6">
-              <h2 id="featured-heading" className="text-[24px] sm:text-[28px] font-semibold tracking-tight">
+          <section className="section-spacing" aria-labelledby="featured-heading">
+            <div className="container-homepage">
+              <h2 id="featured-heading" className="text-[32px] sm:text-[40px] font-medium tracking-[-0.03em] leading-[1.1] mb-8 sm:mb-10" style={{ fontFamily: 'var(--font-serif)' }}>
                 Featured Guides
               </h2>
+              <PopularArticles articles={formattedFeatured} />
             </div>
-            <PopularArticles articles={formattedFeatured} />
           </section>
         )}
 
         {formattedCategories.length > 0 && (
-          <section className="py-8" aria-labelledby="cats-heading">
-            <div className="container-homepage mb-6">
-              <h2 id="cats-heading" className="text-[24px] sm:text-[28px] font-semibold tracking-tight">
+          <section className="section-spacing" aria-labelledby="cats-heading">
+            <div className="container-homepage">
+              <h2 id="cats-heading" className="text-[32px] sm:text-[40px] font-medium tracking-[-0.03em] leading-[1.1] mb-8 sm:mb-10" style={{ fontFamily: 'var(--font-serif)' }}>
                 Categories
               </h2>
+              <CategoryCards categories={formattedCategories} />
             </div>
-            <CategoryCards categories={formattedCategories} />
           </section>
         )}
 
         {formattedPopular.length > 0 && (
-          <section className="py-8" aria-labelledby="pop-heading">
-            <div className="container-homepage mb-6">
-              <h2 id="pop-heading" className="text-[24px] sm:text-[28px] font-semibold tracking-tight">
+          <section className="section-spacing" aria-labelledby="pop-heading">
+            <div className="container-homepage">
+              <h2 id="pop-heading" className="text-[32px] sm:text-[40px] font-medium tracking-[-0.03em] leading-[1.1] mb-8 sm:mb-10" style={{ fontFamily: 'var(--font-serif)' }}>
                 Popular Articles
               </h2>
+              <PopularArticles articles={formattedPopular} />
             </div>
-            <PopularArticles articles={formattedPopular} />
           </section>
         )}
 
         {formattedRecent.length > 0 && (
-          <section className="py-8" aria-labelledby="recent-heading">
-            <div className="container-homepage mb-6">
-              <h2 id="recent-heading" className="text-[24px] sm:text-[28px] font-semibold tracking-tight">
+          <section className="section-spacing" aria-labelledby="recent-heading">
+            <div className="container-homepage">
+              <h2 id="recent-heading" className="text-[32px] sm:text-[40px] font-medium tracking-[-0.03em] leading-[1.1] mb-8 sm:mb-10" style={{ fontFamily: 'var(--font-serif)' }}>
                 Recently Updated
               </h2>
+              <RecentlyUpdated articles={formattedRecent} />
             </div>
-            <RecentlyUpdated articles={formattedRecent} />
           </section>
         )}
 

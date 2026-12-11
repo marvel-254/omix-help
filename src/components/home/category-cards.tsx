@@ -31,39 +31,41 @@ interface CategoryCardsProps {
 
 export function CategoryCards({ categories }: CategoryCardsProps) {
   return (
-    <section className="py-16 sm:py-20" aria-labelledby="categories-heading">
+    <section className="section-spacing" aria-labelledby="categories-heading">
       <div className="container-homepage">
-        <div className="flex items-center justify-between mb-10">
-          <h2 id="categories-heading" className="text-[28px] sm:text-[36px] font-semibold tracking-tight">
+        <div className="flex items-baseline justify-between mb-8 sm:mb-10">
+          <h2
+            id="categories-heading"
+            className="text-[32px] sm:text-[40px] font-medium tracking-[-0.03em] leading-[1.1]"
+            style={{ fontFamily: 'var(--font-serif)' }}
+          >
             Browse by Category
           </h2>
           <Link
             href="/categories"
-            className="text-sm font-medium text-accent-primary hover:underline flex items-center gap-1"
+            className="text-sm font-medium text-text-muted hover:text-foreground transition-colors"
           >
-            View all categories
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            View all
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">
-          {categories.map((category) => {
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-4">
+          {categories.map((category, index) => {
             const Icon = categoryIcons[category.slug] || HelpCircle;
             return (
-              <Link
-                key={category.id}
-                href={`/categories/${category.slug}`}
-                className="group"
-              >
-                <Card className="h-full transition-all hover:shadow-md group-hover:border-accent-primary/50 group-hover:bg-accent-primary/5">
-                  <CardContent className="p-4 sm:p-5 text-center">
-                    <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-accent-primary/10 flex items-center justify-center mx-auto group-hover:bg-accent-primary/20 transition-colors">
-                      <Icon className="h-5 w-5 text-accent-primary" aria-hidden="true" />
+              <Link key={category.id} href={`/categories/${category.slug}`} className="group reveal" style={{ '--index': index } as React.CSSProperties}>
+                <Card className="h-full border border-border rounded-[var(--radius-card)] bg-surface transition-all hover:shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:border-border-strong group-hover:border-foreground/10">
+                  <CardContent className="p-5 sm:p-6 text-center">
+                    <div
+                      className="flex-shrink-0 w-12 h-12 rounded-lg flex items-center justify-center mx-auto bg-canvas-warm border border-border"
+                      style={{ transition: 'background-color 200ms ease, border-color 200ms ease' }}
+                    >
+                      <Icon className="h-6 w-6 text-foreground" aria-hidden="true" />
                     </div>
-                    <h3 className="mt-3 font-medium text-sm text-foreground group-hover:text-accent-primary transition-colors line-clamp-1">
+                    <h3 className="mt-3 font-medium text-sm text-foreground group-hover:text-foreground/70 transition-colors line-clamp-1">
                       {category.name}
                     </h3>
-                    <Badge variant="secondary" className="mt-2 text-xs">
+                    <Badge variant="secondary" className="mt-2 text-xs bg-canvas-warm text-text-muted">
                       {category.articleCount} articles
                     </Badge>
                   </CardContent>

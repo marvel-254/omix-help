@@ -47,31 +47,35 @@ export default async function ArticlesPage() {
     }));
 
     return (
-      <div className="py-12 sm:py-16">
-        <div className="container-homepage mb-10">
-          <h1 className="text-[32px] sm:text-[40px] font-semibold tracking-tight mb-4">All Articles</h1>
-          <p className="text-lg text-secondary">
+      <div className="pt-12 sm:pt-16 pb-4">
+        <div className="container-homepage mb-8 sm:mb-10">
+          <h1 className="text-[44px] sm:text-[56px] font-medium tracking-[-0.04em] leading-[1.1] mb-4" style={{ fontFamily: 'var(--font-serif)' }}>
+            All Articles
+          </h1>
+          <p className="text-base text-text-muted leading-[1.6]">
             Browse all published help articles across OMIX products.
           </p>
         </div>
 
-        <section className="py-8" aria-labelledby="articles-heading">
-          <div className="container-homepage mb-6">
-            <h2 id="articles-heading" className="text-[24px] sm:text-[28px] font-semibold tracking-tight">
+        <section className="section-spacing" aria-labelledby="articles-heading">
+          <div className="container-homepage">
+            <h2 id="articles-heading" className="text-[32px] sm:text-[40px] font-medium tracking-[-0.03em] leading-[1.1] mb-8 sm:mb-10" style={{ fontFamily: 'var(--font-serif)' }}>
               Latest Articles
             </h2>
+            <PopularArticles articles={formattedArticles} />
           </div>
-          <PopularArticles articles={formattedArticles} />
         </section>
       </div>
     );
   } catch (error) {
     console.error('Failed to load articles:', error);
     return (
-      <div className="py-12 sm:py-16">
-        <div className="container-homepage">
-          <h1 className="text-[32px] sm:text-[40px] font-semibold tracking-tight mb-4">All Articles</h1>
-          <p className="text-lg text-secondary">
+      <div className="pt-12 sm:pt-16 pb-4">
+        <div className="container-homepage mb-8 sm:mb-10">
+          <h1 className="text-[44px] sm:text-[56px] font-medium tracking-[-0.04em] leading-[1.1] mb-4" style={{ fontFamily: 'var(--font-serif)' }}>
+            All Articles
+          </h1>
+          <p className="text-base text-text-muted leading-[1.6]">
             Browse all published help articles across OMIX products.
           </p>
         </div>
