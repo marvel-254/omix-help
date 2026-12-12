@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { Menu, X, Sun, Moon } from 'lucide-react';
+import { Sun, Moon } from 'lucide-react';
 import { iconSize } from '@/lib/icons';
 
 export function Header() {
@@ -39,10 +39,18 @@ export function Header() {
     { href: '/contact', label: 'Contact' },
   ];
 
+  const hamburgerLines = (
+    <div className="relative w-5 h-5" aria-hidden="true">
+      <span className={`absolute left-0 top-[5px] block h-0.5 w-5 bg-current transition-all duration-300 ${mobileMenuOpen ? 'top-[9px] rotate-45' : ''}`} />
+      <span className={`absolute left-0 top-[9px] block h-0.5 w-5 bg-current transition-all duration-300 ${mobileMenuOpen ? 'opacity-0' : ''}`} />
+      <span className={`absolute left-0 top-[13px] block h-0.5 w-5 bg-current transition-all duration-300 ${mobileMenuOpen ? 'top-[9px] -rotate-45' : ''}`} />
+    </div>
+  );
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/90 backdrop-blur-md supports-[backdrop-filter]:bg-background/70">
       <div className="container-homepage">
-        <div className="flex h-[var(--header-height)] items-center justify-between">
+        <div className="flex items-center justify-between h-[var(--header-height)]">
           <div className="flex items-center gap-10">
             <Link href="/" className="flex items-center gap-2.5 group" aria-label="OMIX Help Home">
               <div className="w-9 h-9 rounded-xl bg-foreground flex items-center justify-center transition-transform duration-150 group-hover:scale-105 active:scale-95">
@@ -106,17 +114,13 @@ export function Header() {
               aria-controls="mobile-menu"
               aria-label="Toggle menu"
             >
-              <div className="relative w-5 h-5">
-                <span className={`absolute left-0 top-[5px] block h-0.5 w-5 bg-current transition-all duration-300 ${mobileMenuOpen ? 'top-[9px] rotate-45' : ''}`} />
-                <span className={`absolute left-0 top-[9px] block h-0.5 w-5 bg-current transition-all duration-300 ${mobileMenuOpen ? 'opacity-0' : ''}`} />
-                <span className={`absolute left-0 top-[13px] block h-0.5 w-5 bg-current transition-all duration-300 ${mobileMenuOpen ? 'top-[9px] -rotate-45' : ''}`} />
-              </div>
+              {hamburgerLines}
             </button>
           </div>
         </div>
 
         {mobileMenuOpen && (
-          <nav id="mobile-menu" className="md:hidden py-4 border-t border-border" aria-label="Mobile navigation">
+          <nav id="mobile-menu" className="md:hidden py-4 border-t border-border animate-slide-down" aria-label="Mobile navigation">
             <div className="flex flex-col gap-1">
               {navigation.map((item, i) => {
                 const isActive = pathname === item.href;
