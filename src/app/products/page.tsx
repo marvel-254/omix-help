@@ -41,31 +41,37 @@ export default async function ProductsPage() {
     }));
 
     return (
-      <div className="pt-12 sm:pt-16 pb-4">
-        <div className="container-homepage mb-8 sm:mb-10">
-          <h1 className="text-[44px] sm:text-[56px] font-medium tracking-[-0.04em] leading-[1.1] mb-4" style={{ fontFamily: 'var(--font-serif)' }}>
-            Browse Products
-          </h1>
-          <p className="text-base text-text-muted leading-[1.6]">
-            Explore documentation and guides for all OMIX products.
-          </p>
+      <div className="section-spacing-tight">
+        <div className="container-homepage">
+          <div className="text-center max-w-3xl mx-auto mb-16 reveal">
+            <div className="eyebrow mb-4">Products</div>
+            <h1 className="text-[52px] sm:text-[64px] font-medium tracking-[-0.04em] leading-[1.05] mb-6" style={{ fontFamily: 'var(--font-serif)' }}>
+              Browse Products
+            </h1>
+            <p className="text-lg text-text-muted leading-[1.7] text-pretty">
+              Explore documentation and guides for all OMIX products.
+            </p>
+          </div>
+          <ProductCards products={productsList} />
         </div>
-        <ProductCards products={productsList} />
       </div>
     );
   } catch (error) {
     console.error('Failed to load products:', error);
     return (
-      <div className="pt-12 sm:pt-16 pb-4">
-        <div className="container-homepage mb-8 sm:mb-10">
-          <h1 className="text-[44px] sm:text-[56px] font-medium tracking-[-0.04em] leading-[1.1] mb-4" style={{ fontFamily: 'var(--font-serif)' }}>
-            Browse Products
-          </h1>
-          <p className="text-base text-text-muted leading-[1.6]">
-            Explore documentation and guides for all OMIX products.
-          </p>
+      <div className="section-spacing-tight">
+        <div className="container-homepage">
+          <div className="text-center max-w-3xl mx-auto mb-16 reveal">
+            <div className="eyebrow mb-4">Products</div>
+            <h1 className="text-[52px] sm:text-[64px] font-medium tracking-[-0.04em] leading-[1.05] mb-6" style={{ fontFamily: 'var(--font-serif)' }}>
+              Browse Products
+            </h1>
+            <p className="text-lg text-text-muted leading-[1.7] text-pretty">
+              Explore documentation and guides for all OMIX products.
+            </p>
+          </div>
+          <ProductCards products={[]} />
         </div>
-        <ProductCards products={[]} />
       </div>
     );
   }

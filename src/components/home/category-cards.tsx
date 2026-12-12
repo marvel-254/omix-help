@@ -34,43 +34,47 @@ export function CategoryCards({ categories }: CategoryCardsProps) {
   return (
     <section className="section-spacing" aria-labelledby="categories-heading">
       <div className="container-homepage">
-        <div className="flex items-baseline justify-between mb-8 sm:mb-10">
-          <h2
-            id="categories-heading"
-            className="text-[32px] sm:text-[40px] font-medium tracking-[-0.03em] leading-[1.1]"
-            style={{ fontFamily: 'var(--font-serif)' }}
-          >
-            Browse by Category
-          </h2>
+        <div className="flex items-baseline justify-between mb-10 sm:mb-12">
+          <div>
+            <div className="eyebrow mb-3">Categories</div>
+            <h2
+              id="categories-heading"
+              className="text-[40px] sm:text-[48px] font-medium tracking-[-0.03em] leading-[1.1]"
+              style={{ fontFamily: 'var(--font-serif)' }}
+            >
+              Browse by Category
+            </h2>
+          </div>
           <Link
             href="/categories"
-            className="text-sm font-medium text-text-muted hover:text-foreground transition-colors"
+            className="text-sm font-medium text-text-muted hover:text-foreground transition-colors self-end"
           >
             View all
+            <ArrowRight className={`${iconSize.xs} ml-1 inline-block transition-transform group-hover:translate-x-0.5`} aria-hidden="true" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-5">
           {categories.map((category, index) => {
             const Icon = categoryIcons[category.slug] || HelpCircle;
             return (
               <Link key={category.id} href={`/categories/${category.slug}`} className="group reveal" style={{ '--index': index } as React.CSSProperties}>
-                <Card className="h-full border border-border rounded-[var(--radius-card)] bg-surface transition-all hover:shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:border-border-strong group-hover:border-foreground/10">
-                  <CardContent className="p-5 sm:p-6 text-center">
+                <div className="card-shell h-full group-hover:border-foreground/20">
+                  <div className="card-core h-full p-5 sm:p-6 text-center">
                     <div
-                      className="flex-shrink-0 w-12 h-12 rounded-lg flex items-center justify-center mx-auto bg-canvas-warm border border-border"
-                      style={{ transition: 'background-color 200ms ease, border-color 200ms ease' }}
+                      className="flex-shrink-0 w-11 h-11 rounded-lg flex items-center justify-center mx-auto bg-canvas-warm border border-border"
+                      style={{ transition: 'background-color var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out)' }}
                     >
                       <Icon className={`${iconSize.lg} text-foreground`} aria-hidden="true" />
                     </div>
                     <h3 className="mt-3 font-medium text-sm text-foreground group-hover:text-foreground/70 transition-colors line-clamp-1">
                       {category.name}
                     </h3>
-                    <Badge variant="secondary" className="mt-2 text-xs bg-canvas-warm text-text-muted">
+                    <span className="mt-2 tag tag-green inline-block">
                       {category.articleCount} articles
-                    </Badge>
-                  </CardContent>
-                </Card>
+                    </span>
+                  </div>
+                </div>
               </Link>
             );
           })}

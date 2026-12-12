@@ -36,31 +36,37 @@ export default async function CategoriesPage() {
     }));
 
     return (
-      <div className="pt-12 sm:pt-16 pb-4">
-        <div className="container-homepage mb-8 sm:mb-10">
-          <h1 className="text-[44px] sm:text-[56px] font-medium tracking-[-0.04em] leading-[1.1] mb-4" style={{ fontFamily: 'var(--font-serif)' }}>
-            Browse Categories
-          </h1>
-          <p className="text-base text-text-muted leading-[1.6]">
-            Find help articles organized by topic across all OMIX products.
-          </p>
+      <div className="section-spacing-tight">
+        <div className="container-homepage">
+          <div className="text-center max-w-3xl mx-auto mb-16 reveal">
+            <div className="eyebrow mb-4">Categories</div>
+            <h1 className="text-[52px] sm:text-[64px] font-medium tracking-[-0.04em] leading-[1.05] mb-6" style={{ fontFamily: 'var(--font-serif)' }}>
+              Browse Categories
+            </h1>
+            <p className="text-lg text-text-muted leading-[1.7] text-pretty">
+              Find help articles organized by topic across all OMIX products.
+            </p>
+          </div>
+          <CategoryCards categories={categoriesList} />
         </div>
-        <CategoryCards categories={categoriesList} />
       </div>
     );
   } catch (error) {
     console.error('Failed to load categories:', error);
     return (
-      <div className="pt-12 sm:pt-16 pb-4">
-        <div className="container-homepage mb-8 sm:mb-10">
-          <h1 className="text-[44px] sm:text-[56px] font-medium tracking-[-0.04em] leading-[1.1] mb-4" style={{ fontFamily: 'var(--font-serif)' }}>
-            Browse Categories
-          </h1>
-          <p className="text-base text-text-muted leading-[1.6]">
-            Find help articles organized by topic across all OMIX products.
-          </p>
+      <div className="section-spacing-tight">
+        <div className="container-homepage">
+          <div className="text-center max-w-3xl mx-auto mb-16 reveal">
+            <div className="eyebrow mb-4">Categories</div>
+            <h1 className="text-[52px] sm:text-[64px] font-medium tracking-[-0.04em] leading-[1.05] mb-6" style={{ fontFamily: 'var(--font-serif)' }}>
+              Browse Categories
+            </h1>
+            <p className="text-lg text-text-muted leading-[1.7] text-pretty">
+              Find help articles organized by topic across all OMIX products.
+            </p>
+          </div>
+          <CategoryCards categories={[]} />
         </div>
-        <CategoryCards categories={[]} />
       </div>
     );
   }

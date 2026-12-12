@@ -47,39 +47,42 @@ export default async function ArticlesPage() {
     }));
 
     return (
-      <div className="pt-12 sm:pt-16 pb-4">
-        <div className="container-homepage mb-8 sm:mb-10">
-          <h1 className="text-[44px] sm:text-[56px] font-medium tracking-[-0.04em] leading-[1.1] mb-4" style={{ fontFamily: 'var(--font-serif)' }}>
-            All Articles
-          </h1>
-          <p className="text-base text-text-muted leading-[1.6]">
-            Browse all published help articles across OMIX products.
-          </p>
-        </div>
-
-        <section className="section-spacing" aria-labelledby="articles-heading">
-          <div className="container-homepage">
-            <h2 id="articles-heading" className="text-[32px] sm:text-[40px] font-medium tracking-[-0.03em] leading-[1.1] mb-8 sm:mb-10" style={{ fontFamily: 'var(--font-serif)' }}>
-              Latest Articles
-            </h2>
-            <PopularArticles articles={formattedArticles} />
+      <div className="section-spacing-tight">
+        <div className="container-homepage">
+          <div className="text-center max-w-3xl mx-auto mb-16 reveal">
+            <div className="eyebrow mb-4">Articles</div>
+            <h1 className="text-[52px] sm:text-[64px] font-medium tracking-[-0.04em] leading-[1.05] mb-6" style={{ fontFamily: 'var(--font-serif)' }}>
+              All Articles
+            </h1>
+            <p className="text-lg text-text-muted leading-[1.7] text-pretty">
+              Browse all published help articles across OMIX products.
+            </p>
           </div>
-        </section>
+
+          <section className="section-spacing-tight" aria-labelledby="articles-heading">
+            <div className="container-homepage">
+              <PopularArticles articles={formattedArticles} />
+            </div>
+          </section>
+        </div>
       </div>
     );
   } catch (error) {
     console.error('Failed to load articles:', error);
     return (
-      <div className="pt-12 sm:pt-16 pb-4">
-        <div className="container-homepage mb-8 sm:mb-10">
-          <h1 className="text-[44px] sm:text-[56px] font-medium tracking-[-0.04em] leading-[1.1] mb-4" style={{ fontFamily: 'var(--font-serif)' }}>
-            All Articles
-          </h1>
-          <p className="text-base text-text-muted leading-[1.6]">
-            Browse all published help articles across OMIX products.
-          </p>
+      <div className="section-spacing-tight">
+        <div className="container-homepage">
+          <div className="text-center max-w-3xl mx-auto mb-16 reveal">
+            <div className="eyebrow mb-4">Articles</div>
+            <h1 className="text-[52px] sm:text-[64px] font-medium tracking-[-0.04em] leading-[1.05] mb-6" style={{ fontFamily: 'var(--font-serif)' }}>
+              All Articles
+            </h1>
+            <p className="text-lg text-text-muted leading-[1.7] text-pretty">
+              Browse all published help articles across OMIX products.
+            </p>
+          </div>
+          <PopularArticles articles={[]} />
         </div>
-        <PopularArticles articles={[]} />
       </div>
     );
   }

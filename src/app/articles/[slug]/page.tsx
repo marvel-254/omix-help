@@ -173,14 +173,16 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     return (
       <article className="section-spacing">
         <div className="container-article">
-          <nav aria-label="Breadcrumb" className="flex items-center flex-wrap gap-1 text-sm text-text-muted mb-8">
+          <nav aria-label="Breadcrumb" className="flex items-center flex-wrap gap-1 text-sm text-text-muted mb-10 reveal">
             {breadcrumbList.map((item, index) => (
-              <span key={index} className="flex items-center gap-1">
-                {index > 0 && <ChevronRight className={iconSize.xs} aria-hidden="true" />}
+              <span key={index} className="flex items-center gap-1.5">
+                {index > 0 && (
+                  <ChevronRight className={iconSize.xs} aria-hidden="true" style={{ opacity: 0.5 }} />
+                )}
                 {item.href ? (
                   <Link
                     href={item.href}
-                    className="hover:text-foreground transition-colors"
+                    className="hover:text-foreground transition-colors text-text-muted hover:text-foreground"
                     aria-current={index === breadcrumbList.length - 1 ? 'page' : undefined}
                   >
                     {item.name}
@@ -192,39 +194,39 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             ))}
           </nav>
 
-          <header className="mb-10">
+          <header className="mb-12">
             <div className="flex flex-wrap items-center gap-2 mb-5">
-              <Badge variant="secondary">{article.product?.name || 'Product'}</Badge>
-              {article.category && <Badge variant="secondary">{article.category.name}</Badge>}
+              <span className="tag tag-blue text-xs">{article.product?.name || 'Product'}</span>
+              {article.category && <span className="tag tag-green text-xs">{article.category.name}</span>}
             </div>
 
-            <h1 className="text-[36px] sm:text-[44px] md:text-[52px] font-medium tracking-[-0.03em] leading-[1.1] mb-5" style={{ fontFamily: 'var(--font-serif)' }}>
+            <h1 className="text-[40px] sm:text-[48px] md:text-[56px] font-medium tracking-[-0.03em] leading-[1.1] mb-6" style={{ fontFamily: 'var(--font-serif)' }}>
               {article.title}
             </h1>
 
             {article.summary && (
-              <p className="text-base text-text-muted leading-[1.6] mb-8 max-w-[50ch]">
+              <p className="text-lg text-text-muted leading-[1.6] mb-10 max-w-[55ch] text-pretty">
                 {article.summary}
               </p>
             )}
 
             <div className="flex flex-wrap items-center gap-4 text-sm text-text-muted border-t border-border pt-6">
-              <span className="flex items-center gap-1">
+              <span className="flex items-center gap-1.5">
                 <Clock className={iconSize.sm} aria-hidden="true" />
                 {article.readingTime} min read
               </span>
-              <span className="flex items-center gap-1">
+              <span className="flex items-center gap-1.5">
                 <Eye className={iconSize.sm} aria-hidden="true" />
                 {Number(viewCount[0]?.count || 0).toLocaleString()} views
               </span>
               {article.publishedAt && (
-                <span className="flex items-center gap-1">
+                <span className="flex items-center gap-1.5">
                   <RefreshCw className={iconSize.sm} aria-hidden="true" />
                   Published {formatDate(article.publishedAt)}
                 </span>
               )}
               {article.updatedAt && article.publishedAt && article.updatedAt > article.publishedAt && (
-                <span className="flex items-center gap-1">
+                <span className="flex items-center gap-1.5">
                   <RefreshCw className={iconSize.sm} aria-hidden="true" />
                   Updated {formatDate(article.updatedAt)}
                 </span>
@@ -232,33 +234,35 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             </div>
           </header>
 
-          <div className="max-w-[var(--max-width-article)]">
+          <div className="max-w-[var(--max-width-article)] reveal">
             <ArticleContent content={article.contentJson as Node} />
           </div>
 
           {relatedArticles.length > 0 && (
-            <section className="mt-16" aria-labelledby="related-heading">
-              <h2 id="related-heading" className="text-[24px] font-medium tracking-[-0.02em] mb-8" style={{ fontFamily: 'var(--font-serif)' }}>
+            <section className="mt-20" aria-labelledby="related-heading">
+              <div className="eyebrow mb-3">More Reading</div>
+              <h2 id="related-heading" className="text-[28px] font-medium tracking-[-0.02em] mb-10" style={{ fontFamily: 'var(--font-serif)' }}>
                 Related Articles
               </h2>
-              <div className="space-y-3">
-                {relatedArticles.map((related: RelatedArticle) => (
-                  <Link key={related.id} href={`/articles/${related.slug}`} className="group reveal">
-                    <Card className="border border-border rounded-[var(--radius-card)] bg-surface transition-all hover:shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:border-border-strong group-hover:border-foreground/10">
-                      <CardContent className="p-4 sm:p-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {relatedArticles.map((related: RelatedArticle, index) => (
+                  <Link key={related.id} href={`/articles/${related.slug}`} className="group reveal" style={{ '--index': index } as React.CSSProperties}>
+                    <div className="card-shell h-full group-hover:border-foreground/20">
+                      <div className="card-core h-full p-5 sm:p-6">
                         <h3 className="font-medium text-foreground group-hover:text-foreground/70 transition-colors">
                           {related.title}
                         </h3>
-                      </CardContent>
-                    </Card>
+                      </div>
+                    </div>
                   </Link>
                 ))}
               </div>
             </section>
           )}
 
-          <section className="mt-16" aria-labelledby="feedback-heading">
-            <h2 id="feedback-heading" className="text-[24px] font-medium tracking-[-0.02em] mb-6" style={{ fontFamily: 'var(--font-serif)' }}>
+          <section className="mt-20" aria-labelledby="feedback-heading">
+            <div className="eyebrow mb-3">Feedback</div>
+            <h2 id="feedback-heading" className="text-[28px] font-medium tracking-[-0.02em] mb-6" style={{ fontFamily: 'var(--font-serif)' }}>
               Was this article helpful?
             </h2>
             <div className="flex gap-3">
@@ -283,7 +287,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             </div>
           </section>
 
-          <div className="mt-16">
+          <div className="mt-20 reveal">
             <ContactCTA />
           </div>
         </div>
