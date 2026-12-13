@@ -2,10 +2,11 @@
 
 import * as React from 'react';
 import { useSearchParams } from 'next/navigation';
-import { CheckCircle2, AlertCircle } from 'lucide-react';
+import { useForm, ValidationError } from '@formspree/react';
+import { CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import { iconSize } from '@/lib/icons';
 
-const FORMSPREE_FORM_ID = process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID || 'YOUR_FORM_ID';
+const FORMSPREE_FORM_ID = 'xbgyolyg';
 
 const issueCategories = [
   { value: 'Technical', label: 'Technical problem' },
@@ -21,8 +22,14 @@ export function ContactFormClient() {
   const contactRef = searchParams.get('ref');
   const isConfirmed = contactRef !== null;
 
-  const [status, setStatus] = React.useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
-  const [errorMessage, setErrorMessage] = React.useState('');
+  const [state, handleSubmit] = useForm(FORMSPREE_FORM_ID);
+
+  // Redirect on successful submission
+  React.useEffect(() => {
+    if (state.succeeded) {
+      window.location.href = '/contact/confirmation';
+    }
+  }, [state.succeeded]);
 
   if (isConfirmed) {
     return (
@@ -50,38 +57,6 @@ export function ContactFormClient() {
     );
   }
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setStatus('submitting');
-    setErrorMessage('');
-
-    const form = e.currentTarget;
-    const formData = new FormData(form);
-
-    try {
-      const response = await fetch(`https://formspree.io/f/${FORMSPREE_FORM_ID}`, {
-        method: 'POST',
-        body: formData,
-        headers: {
-          Accept: 'application/json',
-        },
-      });
-
-      if (response.ok) {
-        setStatus('success');
-        form.reset();
-        window.location.href = '/contact/confirmation';
-      } else {
-        const data = await response.json();
-        setErrorMessage(data.error || 'Something went wrong. Please try again.');
-        setStatus('error');
-      }
-    } catch {
-      setErrorMessage('Network error. Please check your connection and try again.');
-      setStatus('error');
-    }
-  };
-
   return (
     <div className="max-w-2xl mx-auto reveal">
       <div className="card-shell">
@@ -96,22 +71,19 @@ export function ContactFormClient() {
             </p>
           </div>
 
-          {status === 'error' && (
+          {state.errors && state.errors.getFormErrors().length > 0 && (
             <div className="mb-6 p-4 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50 flex items-start gap-3">
               <AlertCircle className={`${iconSize.md} text-red-600 dark:text-red-400 shrink-0 mt-0.5`} aria-hidden="true" />
               <div>
                 <p className="text-sm font-medium text-red-800 dark:text-red-200">Submission failed</p>
-                <p className="text-sm text-red-700 dark:text-red-300 mt-0.5">{errorMessage}</p>
+                <p className="text-sm text-red-700 dark:text-red-300 mt-0.5">
+                  {state.errors.getFormErrors().map(e => e.message).join(', ')}
+                </p>
               </div>
             </div>
           )}
 
-          <form
-            action={`https://formspree.io/f/${FORMSPREE_FORM_ID}`}
-            method="POST"
-            onSubmit={handleSubmit}
-            className="space-y-6"
-          >
+          <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
                 <label htmlFor="name" className="text-sm font-medium text-foreground mb-2 block">
@@ -122,10 +94,13 @@ export function ContactFormClient() {
                   name="name"
                   type="text"
                   required
-                  disabled={status === 'submitting'}
+                  disabled={state.submitting}
                   placeholder="Your full name"
                   className="mt-2 w-full border border-border rounded-[var(--radius-input)] px-4 py-3 text-sm bg-surface focus:outline-none focus:border-foreground h-12 disabled:opacity-50"
+                  aria-describedby={state.errors?.getFieldErrors('name').length ? 'name-error' : undefined}
+                  aria-invalid={state.errors?.getFieldErrors('name').length ? 'true' : 'false'}
                 />
+                <ValidationError field="name" errors={state.errors} id="name-error" className="mt-1.5 text-sm text-red-600 dark:text-red-400" />
               </div>
 
               <div>
@@ -137,10 +112,13 @@ export function ContactFormClient() {
                   name="email"
                   type="email"
                   required
-                  disabled={status === 'submitting'}
+                  disabled={state.submitting}
                   placeholder="you@example.com"
                   className="mt-2 w-full border border-border rounded-[var(--radius-input)] px-4 py-3 text-sm bg-surface focus:outline-none focus:border-foreground h-12 disabled:opacity-50"
+                  aria-describedby={state.errors?.getFieldErrors('email').length ? 'email-error' : undefined}
+                  aria-invalid={state.errors?.getFieldErrors('email').length ? 'true' : 'false'}
                 />
+                <ValidationError field="email" errors={state.errors} id="email-error" className="mt-1.5 text-sm text-red-600 dark:text-red-400" />
               </div>
             </div>
 
@@ -152,7 +130,7 @@ export function ContactFormClient() {
                 <select
                   id="product"
                   name="product"
-                  disabled={status === 'submitting'}
+                  disabled={state.submitting}
                   className="mt-2 w-full border border-border rounded-[var(--radius-input)] px-3 py-3 text-sm bg-surface focus:outline-none focus:border-foreground h-12 disabled:opacity-50"
                 >
                   <option value="">Select a product (optional)</option>
@@ -171,8 +149,10 @@ export function ContactFormClient() {
                   id="category"
                   name="category"
                   required
-                  disabled={status === 'submitting'}
+                  disabled={state.submitting}
                   className="mt-2 w-full border border-border rounded-[var(--radius-input)] px-3 py-3 text-sm bg-surface focus:outline-none focus:border-foreground h-12 disabled:opacity-50"
+                  aria-describedby={state.errors?.getFieldErrors('category').length ? 'category-error' : undefined}
+                  aria-invalid={state.errors?.getFieldErrors('category').length ? 'true' : 'false'}
                 >
                   <option value="">Select category</option>
                   {issueCategories.map((cat) => (
@@ -181,6 +161,7 @@ export function ContactFormClient() {
                     </option>
                   ))}
                 </select>
+                <ValidationError field="category" errors={state.errors} id="category-error" className="mt-1.5 text-sm text-red-600 dark:text-red-400" />
               </div>
             </div>
 
@@ -193,10 +174,13 @@ export function ContactFormClient() {
                 name="subject"
                 type="text"
                 required
-                disabled={status === 'submitting'}
+                disabled={state.submitting}
                 placeholder="Brief description of your issue"
                 className="mt-2 w-full border border-border rounded-[var(--radius-input)] px-4 py-3 text-sm bg-surface focus:outline-none focus:border-foreground h-12 disabled:opacity-50"
+                aria-describedby={state.errors?.getFieldErrors('subject').length ? 'subject-error' : undefined}
+                aria-invalid={state.errors?.getFieldErrors('subject').length ? 'true' : 'false'}
               />
+              <ValidationError field="subject" errors={state.errors} id="subject-error" className="mt-1.5 text-sm text-red-600 dark:text-red-400" />
             </div>
 
             <div>
@@ -207,22 +191,25 @@ export function ContactFormClient() {
                 id="message"
                 name="message"
                 required
-                disabled={status === 'submitting'}
+                disabled={state.submitting}
                 placeholder="Describe your issue in detail. Include error messages, steps to reproduce, or any context that will help us assist you faster."
                 className="mt-2 w-full border border-border rounded-[var(--radius-input)] px-4 py-3 text-sm bg-surface focus:outline-none focus:border-foreground min-h-[140px] resize-none disabled:opacity-50"
+                aria-describedby={state.errors?.getFieldErrors('message').length ? 'message-error' : undefined}
+                aria-invalid={state.errors?.getFieldErrors('message').length ? 'true' : 'false'}
               />
+              <ValidationError field="message" errors={state.errors} id="message-error" className="mt-1.5 text-sm text-red-600 dark:text-red-400" />
             </div>
 
             <input type="hidden" name="_subject" value="OMIX Help Center - New Support Request" />
 
             <button
               type="submit"
-              disabled={status === 'submitting'}
+              disabled={state.submitting}
               className="btn-primary w-full h-12 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {status === 'submitting' ? (
+              {state.submitting ? (
                 <span className="flex items-center justify-center gap-2">
-                  <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" aria-hidden="true" />
+                  <Loader2 className={`${iconSize.md} animate-spin`} aria-hidden="true" />
                   Sending...
                 </span>
               ) : (
