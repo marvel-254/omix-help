@@ -110,8 +110,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         readingTime: articles.readingTime,
         publishedAt: articles.publishedAt,
         updatedAt: articles.updatedAt,
-        relatedArticles: sql<RelatedArticle[]>`
-          (SELECT json_agg(
+        relatedArticles: sql`(
+          SELECT json_agg(
             json_build_object(
               'id', a.id,
               'title', a.title,
@@ -121,8 +121,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             WHERE (a.category_id = ${articles.categoryId} OR a.product_id = ${articles.productId})
               AND a.id != ${articles.id}
               AND a.status = 'published'
-            LIMIT 5)
-        `,
+            LIMIT 5
+          )`,
       })
       .from(articles)
       .leftJoin(categories, eq(articles.categoryId, categories.id))
