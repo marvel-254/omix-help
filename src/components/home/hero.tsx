@@ -4,6 +4,7 @@ import * as React from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Search, X } from 'lucide-react';
+import { Reveal } from '@/components/ui/reveal';
 import { iconSize } from '@/lib/icons';
 
 interface SearchSuggestion {
@@ -89,19 +90,24 @@ export function Hero() {
       <div aria-hidden="true" className="ambient-gradient" />
       <div className="container-homepage">
         <div className="max-w-3xl mx-auto text-center">
-          <div className="eyebrow reveal">OMIX Help Center</div>
-          <h1
-            id="hero-heading"
-            className="text-[52px] sm:text-[64px] lg:text-[72px] font-medium tracking-[-0.04em] text-foreground mb-6 leading-[1.05] font-serif text-balance reveal"
-            style={{ fontFamily: 'var(--font-serif)' }}
-          >
-            How can we help you?
-          </h1>
-          <p className="text-lg sm:text-xl text-text-muted mb-12 max-w-2xl mx-auto leading-[1.6] text-pretty reveal">
-            Find guides, answers and resources to help you get the most out of OMIX products.
-          </p>
+          <Reveal index={0}><div className="eyebrow">OMIX Help Center</div></Reveal>
+          <Reveal index={1}>
+            <h1
+              id="hero-heading"
+              className="text-[52px] sm:text-[64px] lg:text-[72px] font-medium tracking-[-0.04em] text-foreground mb-6 leading-[1.05] font-serif text-balance"
+              style={{ fontFamily: 'var(--font-serif)' }}
+            >
+              How can we help you?
+            </h1>
+          </Reveal>
+          <Reveal index={2}>
+            <p className="text-lg sm:text-xl text-text-muted mb-12 max-w-2xl mx-auto leading-[1.6] text-pretty">
+              Find guides, answers and resources to help you get the most out of OMIX products.
+            </p>
+          </Reveal>
 
-          <form onSubmit={handleSubmit} className="relative max-w-2xl mx-auto reveal" role="search">
+          <Reveal index={3}>
+            <form onSubmit={handleSubmit} className="relative max-w-2xl mx-auto" role="search">
             <div className="input-shell relative">
               <div className="relative">
                 <Search
@@ -168,9 +174,11 @@ export function Hero() {
               </ul>
             )}
           </form>
+          </Reveal>
 
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm reveal">
-            <span className="text-text-muted font-medium">Popular:</span>
+          <Reveal index={4}>
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm">
+              <span className="text-text-muted font-medium">Popular:</span>
             <a href="/search?q=getting+started" className="px-3 py-1.5 rounded-full bg-canvas-warm border border-border text-foreground font-medium text-xs hover:border-border-strong hover:bg-surface-muted transition-all duration-150 hover:scale-[1.02] active:scale-[0.98]">
               Getting started
             </a>
@@ -184,6 +192,7 @@ export function Hero() {
               API integration
             </a>
           </div>
+        </Reveal>
         </div>
       </div>
     </section>
