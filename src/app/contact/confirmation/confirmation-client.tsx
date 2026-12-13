@@ -10,7 +10,7 @@ import { iconSize } from '@/lib/icons';
 
 export function ConfirmationPage() {
   const searchParams = useSearchParams();
-  const referenceNumber = searchParams.get('ref');
+  const referenceNumber = searchParams.get('ref') || searchParams.get('_id') || searchParams.get('id');
 
   return (
     <div className="section-spacing min-h-[60vh] flex items-center">
@@ -34,13 +34,13 @@ export function ConfirmationPage() {
                 <div className="border border-border rounded-[var(--radius-card)] p-6 mb-8 bg-canvas-warm">
                   <div className="flex items-center justify-center gap-2 mb-3">
                     <Shield className={`${iconSize.md} text-foreground`} aria-hidden="true" />
-                    <span className="text-sm font-medium text-foreground">Your Reference Number</span>
+                    <span className="text-sm font-medium text-foreground">Your Reference</span>
                   </div>
                   <Badge variant="secondary" className="text-base px-4 py-2 font-mono bg-surface text-foreground border border-border">
                     {referenceNumber}
                   </Badge>
                   <p className="text-xs text-text-muted mt-3">
-                    Please save this reference number for future correspondence.
+                    Please save this reference for future correspondence.
                   </p>
                 </div>
               )}
