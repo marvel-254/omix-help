@@ -117,12 +117,13 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               'title', a.title,
               'slug', a.slug
             )
-            FROM articles a
-            WHERE (a.category_id = ${articles.categoryId} OR a.product_id = ${articles.productId})
-              AND a.id != ${articles.id}
-              AND a.status = 'published'
-            LIMIT 5
-          )`,
+          )
+          FROM articles a
+          WHERE (a.category_id = ${articles.categoryId} OR a.product_id = ${articles.productId})
+            AND a.id != ${articles.id}
+            AND a.status = 'published'
+          LIMIT 5
+        )`,
       })
       .from(articles)
       .leftJoin(categories, eq(articles.categoryId, categories.id))
