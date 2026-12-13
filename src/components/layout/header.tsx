@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Sun, Moon } from 'lucide-react';
+import { HeaderSearch } from '@/components/layout/header-search';
 import { iconSize } from '@/lib/icons';
 
 export function Header() {
@@ -83,6 +84,7 @@ export function Header() {
           </div>
 
           <div className="flex items-center gap-4">
+            <HeaderSearch />
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="h-10 w-10" aria-label="Theme selector">
