@@ -1,8 +1,8 @@
 // Enterprise Help Center Seed Data
 // Run with: npx tsx src/db/seed.ts
 
-import { db } from './index';
-import { products, categories, articles, articleKeywords } from './schema';
+import { db } from '@/lib/db';
+import { products, categories, articles, articleKeywords } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 
 const tipTapDoc = (content: string) => ({

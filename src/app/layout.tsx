@@ -41,6 +41,18 @@ export const metadata: Metadata = {
     telephone: false,
   },
   metadataBase: new URL('https://help.omixsystems.store'),
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/omix-logo.jpeg', type: 'image/jpeg', sizes: '1254x1254' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: [{ url: '/apple-touch-icon.png' }],
+    other: [
+      { rel: 'icon', url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { rel: 'icon', url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+  },
   openGraph: {
     type: 'website',
     locale: 'en_US',
