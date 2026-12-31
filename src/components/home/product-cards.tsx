@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ArrowRight, Building2, MessageSquare, Globe } from 'lucide-react';
 import { iconSize } from '@/lib/icons';
@@ -35,7 +35,7 @@ export function ProductCards({ products }: ProductCardsProps) {
             <div className="eyebrow mb-3">Products</div>
             <h2
               id="products-heading"
-              className="text-[40px] sm:text-[48px] font-medium tracking-[-0.03em] leading-[1.1]"
+              className="text-[40px] sm:text-[48px] font-serif font-bold tracking-[-0.03em] leading-[1.1] text-foreground"
               style={{ fontFamily: 'var(--font-serif)' }}
             >
               Browse by Product
@@ -43,7 +43,7 @@ export function ProductCards({ products }: ProductCardsProps) {
           </div>
           <Link
             href="/products"
-            className="text-sm font-medium text-text-muted hover:text-foreground transition-colors self-end"
+            className="text-base font-sans text-foreground hover:text-accent transition-colors self-end wobbly-md border-2 border-transparent hover:border-accent px-4 py-1"
           >
             View all
             <ArrowRight className={`${iconSize.xs} ml-1 inline-block transition-transform group-hover:translate-x-0.5`} aria-hidden="true" />
@@ -55,37 +55,36 @@ export function ProductCards({ products }: ProductCardsProps) {
             const Icon = productIcons[product.slug] || Building2;
             return (
               <Link key={product.id} href={`/products/${product.slug}`} className="group reveal" style={{ '--index': index } as React.CSSProperties}>
-                <div className="card-shell h-full group-hover:border-foreground/20">
-                  <div className="card-core h-full p-6 sm:p-8">
+                <Card className="h-full group-hover:border-accent hover:shadow-hard hover:rotate-1">
+                  <div className="p-6 sm:p-8">
                     <div className="flex items-start gap-4">
                       <div
-                        className="flex-shrink-0 w-12 h-12 rounded-lg flex items-center justify-center bg-canvas-warm border border-border"
-                        style={{ transition: 'background-color var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out)' }}
+                        className="flex-shrink-0 w-12 h-12 wobbly-md flex items-center justify-center bg-card border-2 border-border"
                       >
                         <Icon className={`${iconSize.lg} text-foreground`} aria-hidden="true" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <h3 className="font-medium text-lg text-foreground tracking-[-0.01em]">
+                        <h3 className="font-serif font-bold text-xl text-foreground tracking-[-0.01em]">
                           {product.name}
                         </h3>
-                        <p className="mt-2 text-sm text-text-muted leading-[1.6] line-clamp-2">
+                        <p className="mt-2 text-base text-foreground leading-[1.6] line-clamp-2">
                           {product.description}
                         </p>
                         <div className="mt-4">
-                          <span className="tag tag-blue text-xs">
+                          <Badge variant="blue" className="text-xs">
                             {product.articleCount} articles
-                          </span>
+                          </Badge>
                         </div>
                       </div>
                     </div>
-                    <div className="mt-6 pt-4 border-t border-border flex items-center justify-end">
-                      <span className="text-sm font-medium text-foreground group-hover:opacity-70 transition-opacity flex items-center gap-1.5">
+                    <div className="mt-6 pt-4 border-t-2 border-border flex items-center justify-end">
+                      <span className="text-base font-sans font-bold group-hover:opacity-70 transition-opacity flex items-center gap-1.5">
                         Browse
                         <ArrowRight className={`${iconSize.sm} transition-transform group-hover:translate-x-0.5`} aria-hidden="true" />
                       </span>
                     </div>
                   </div>
-                </div>
+                </Card>
               </Link>
             );
           })}

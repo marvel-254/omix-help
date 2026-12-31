@@ -50,15 +50,15 @@ export function ArticleContent({ content }: ArticleContentProps) {
       case 'heading':
         const level = node.attrs?.level || 1;
         const headingSizes = {
-          1: 'text-[36px] sm:text-[44px] font-medium tracking-[-0.03em] leading-[1.1] mt-12 mb-6',
-          2: 'text-[28px] sm:text-[32px] font-medium tracking-[-0.025em] leading-[1.2] mt-10 mb-4',
-          3: 'text-[22px] sm:text-[24px] font-medium tracking-[-0.02em] leading-[1.3] mt-8 mb-3',
+          1: 'text-[36px] sm:text-[44px] font-serif font-bold tracking-[-0.03em] leading-[1.1] mt-12 mb-6 text-foreground',
+          2: 'text-[28px] sm:text-[32px] font-serif font-bold tracking-[-0.025em] leading-[1.2] mt-10 mb-4 text-foreground',
+          3: 'text-[22px] sm:text-[24px] font-serif font-bold tracking-[-0.02em] leading-[1.3] mt-8 mb-3 text-foreground',
         };
         return (
           <HeadingComponent
             key={index}
             level={level}
-            className={`font-serif ${headingSizes[level as keyof typeof headingSizes] || headingSizes[3]}`}
+            className={`${headingSizes[level as keyof typeof headingSizes] || headingSizes[3]}`}
             style={{ fontFamily: 'var(--font-serif)' }}
           >
             {node.content?.map(renderInlineNode)}
@@ -67,28 +67,28 @@ export function ArticleContent({ content }: ArticleContentProps) {
 
       case 'paragraph':
         return (
-          <p key={index} className="leading-[1.7] text-text-secondary mb-6">
+          <p key={index} className="leading-[1.7] text-foreground mb-6 text-pretty">
             {node.content?.map(renderInlineNode)}
           </p>
         );
 
       case 'bulletList':
         return (
-          <ul key={index} className="list-disc pl-8 space-y-3 mb-6">
+          <ul key={index} className="list-disc pl-8 space-y-3 mb-6 text-foreground">
             {node.content?.map(renderNode)}
           </ul>
         );
 
       case 'orderedList':
         return (
-          <ol key={index} className="list-decimal pl-8 space-y-3 mb-6">
+          <ol key={index} className="list-decimal pl-8 space-y-3 mb-6 text-foreground">
             {node.content?.map(renderNode)}
           </ol>
         );
 
       case 'listItem':
         return (
-          <li key={index} className="leading-[1.7] text-text-secondary pl-2">
+          <li key={index} className="leading-[1.7] text-foreground pl-2">
             {node.content?.map(renderNode)}
           </li>
         );
@@ -96,7 +96,7 @@ export function ArticleContent({ content }: ArticleContentProps) {
       case 'codeBlock':
         const language = node.attrs?.language || '';
         return (
-          <pre key={index} className="bg-muted p-6 rounded-[var(--radius-card)] overflow-x-auto mb-8 border border-border shadow-inner">
+          <pre key={index} className="card reveal mb-8 p-4 lg:p-6 overflow-x-auto wobbly-md shadow-hard border-2 border-border">
             <code className={`language-${language} text-sm font-mono`}>
               {node.content?.[0]?.text || ''}
             </code>
@@ -105,8 +105,8 @@ export function ArticleContent({ content }: ArticleContentProps) {
 
       case 'blockquote':
         return (
-          <blockquote key={index} className="border-l-4 border-border pl-6 italic text-text-muted my-8">
-            <p className="text-lg leading-[1.6]">{node.content?.map(renderInlineNode)}</p>
+          <blockquote key={index} className="card reveal my-8 p-5 wobbly-md shadow-hard border-2 border-border">
+            <p className="text-lg leading-[1.6] text-foreground">{node.content?.map(renderInlineNode)}</p>
           </blockquote>
         );
 
@@ -116,11 +116,11 @@ export function ArticleContent({ content }: ArticleContentProps) {
       case 'table':
         return (
           <div key={index} className="overflow-x-auto mb-8">
-            <table className="w-full border-collapse border border-border rounded-[var(--radius-card)] overflow-hidden">
+            <table className="w-full border-collapse border border-border shadow-hard wobbly">
               <thead>
                 <tr>
                   {node.content?.[0]?.content?.map((cell: Node, ci: number) => (
-                    <th key={ci} className="border border-border px-5 py-3 text-left bg-muted font-semibold text-text">
+                    <th key={ci} className="border border-border px-5 py-3 text-left bg-muted font-serif font-bold text-foreground">
                       {cell.content?.map(renderInlineNode)}
                     </th>
                   ))}
@@ -130,7 +130,7 @@ export function ArticleContent({ content }: ArticleContentProps) {
                 {node.content?.slice(1).map((row: Node, ri: number) => (
                   <tr key={ri}>
                     {row.content?.map((cell: Node, ci: number) => (
-                      <td key={ci} className="border border-border px-5 py-3 text-text-secondary">
+                      <td key={ci} className="border border-border px-5 py-3 text-foreground">
                         {cell.content?.map(renderInlineNode)}
                       </td>
                     ))}
@@ -154,7 +154,7 @@ export function ArticleContent({ content }: ArticleContentProps) {
         const title = node.attrs?.title || '';
         return (
           <figure key={index} className="my-10">
-            <div className="relative rounded-[var(--radius-card)] overflow-hidden border border-border">
+            <div className="relative wobbly shadow-hard border-2 border-border overflow-hidden">
               <img
                 src={src}
                 alt={alt}
@@ -164,7 +164,7 @@ export function ArticleContent({ content }: ArticleContentProps) {
               />
             </div>
             {(alt || title) && (
-              <figcaption className="text-sm text-text-muted text-center mt-3">
+              <figcaption className="text-sm text-foreground/80 text-center mt-3 text-pretty">
                 {alt || title}
               </figcaption>
             )}
@@ -174,11 +174,11 @@ export function ArticleContent({ content }: ArticleContentProps) {
       case 'callout':
         const calloutType = node.attrs?.type || 'info';
         const calloutStyles: Record<string, string> = {
-          info: 'border-accent-pale-blue bg-accent-pale-blue/50',
-          warning: 'border-accent-pale-yellow bg-accent-pale-yellow/50',
-          danger: 'border-accent-pale-red bg-accent-pale-red/50',
-          success: 'border-accent-pale-green bg-accent-pale-green/50',
-          note: 'border-border bg-canvas-warm',
+          info: 'border-accent bg-accent/50 text-foreground',
+          warning: 'border-accent bg-accent/50 text-foreground',
+          danger: 'border-accent bg-accent/50 text-foreground',
+          success: 'border-accent bg-accent/50 text-foreground',
+          note: 'border-border bg-muted text-foreground',
         };
         const calloutIcons: Record<string, React.ReactNode> = {
           info: <span className="font-mono text-xs">i</span>,
@@ -190,18 +190,18 @@ export function ArticleContent({ content }: ArticleContentProps) {
         return (
           <div
             key={index}
-            className={`border-l-4 pl-4 my-8 rounded-r-lg ${calloutStyles[calloutType] || calloutStyles.info} flex gap-3 p-4`}
+            className={`card reveal pl-4 my-8 wobbly-md shadow-hard border-2 border-border ${calloutStyles[calloutType] || calloutStyles.info} flex gap-3 p-4`}
           >
             <span className="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-mono" style={{ background: 'currentColor', color: 'inherit' }}>
               {calloutIcons[calloutType] || calloutIcons.info}
             </span>
-            <div>{node.content?.map(renderNode)}</div>
+            <div className="text-foreground">{node.content?.map(renderNode)}</div>
           </div>
         );
 
       default:
         return (
-          <div key={index} className="text-sm text-muted-foreground">
+          <div key={index} className="text-sm text-foreground/60">
             Unknown node type: {type}
           </div>
         );
@@ -225,14 +225,14 @@ export function ArticleContent({ content }: ArticleContentProps) {
           } else if (markType === 'italic') {
             result = <em key={index}>{result}</em>;
           } else if (markType === 'code') {
-            result = <code key={index} className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">{result}</code>;
+            result = <code key={index} className="bg-muted px-1.5 py-0.5 wobbly-md font-mono text-sm border border-border text-foreground">{result}</code>;
           } else if (markType === 'link') {
             const href = mark.attrs?.href || '#';
             result = (
               <a
                 key={index}
                 href={href}
-                className="text-foreground underline underline-offset-2 decoration-text-muted/30 hover:decoration-foreground transition-all duration-150"
+                className="text-accent underline underline-offset-2 decoration-accent hover:text-accent-foreground decoration-accent/30 transition-colors"
                 target={href.startsWith('http') ? '_blank' : undefined}
                 rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
               >

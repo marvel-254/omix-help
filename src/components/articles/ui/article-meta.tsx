@@ -91,7 +91,7 @@ export function ArticleMeta({
   }>;
 
   return (
-    <div className={cn('article-meta flex flex-wrap items-center gap-x-6 gap-y-3', className)}>
+    <div className={cn('article-meta flex flex-wrap items-center gap-x-6 gap-y-3 border-t-2 border-border pt-6 mt-8 mb-8 reveal', className)}>
       {authorName && (
         <span className="flex items-center gap-2.5">
           {authorAvatar ? (
@@ -100,18 +100,18 @@ export function ArticleMeta({
               alt=""
               width={32}
               height={32}
-              className="w-8 h-8 rounded-full object-cover border border-border"
+              className="w-8 h-8 wobbly-md border-2 border-border object-cover bg-card"
             />
           ) : (
-            <span className="w-8 h-8 rounded-full bg-canvas-warm border border-border flex items-center justify-center text-xs font-semibold text-text-muted capitalize">
+            <span className="w-8 h-8 wobbly-md bg-card border-2 border-border flex items-center justify-center text-xs font-serif font-bold text-foreground capitalize">
               {authorName.charAt(0)}
             </span>
           )}
           <span className="flex flex-col leading-tight">
-            <span className="text-xs font-medium text-foreground">
+            <span className="text-xs font-serif font-bold text-foreground">
               {authorName}
             </span>
-            <span className="text-[11px] text-text-muted">
+            <span className="text-[11px] text-foreground/70 uppercase tracking-wide">
               Author
             </span>
           </span>
@@ -121,16 +121,16 @@ export function ArticleMeta({
       <span className="hidden sm:block w-px h-5 bg-border" aria-hidden="true" />
 
       {metaItems.map((item, index) => (
-        <span key={index} className="flex items-center gap-1.5 text-sm text-text-muted">
+        <span key={index} className="flex items-center gap-1.5 text-sm text-foreground/90">
           {showIcons && item.icon && (
             <item.icon className={iconSize.sm} aria-hidden="true" />
           )}
           {item.label && (
-            <span className="text-[11px] uppercase tracking-wide text-text-muted/70">
+            <span className="text-[11px] uppercase tracking-wide text-foreground/70">
               {item.label}
             </span>
           )}
-          <span className="font-medium text-foreground/90">
+          <span className="font-serif font-bold text-foreground">
             {item.value}
           </span>
         </span>
@@ -144,7 +144,7 @@ export function ArticleMeta({
               <Link
                 key={cat.slug}
                 href={`/categories/${cat.slug}`}
-                className="tag tag-green text-xs hover:opacity-80 transition-opacity"
+                className="badge-hand tag-green text-xs hover:text-accent transition-colors"
               >
                 {cat.name}
               </Link>
@@ -156,11 +156,11 @@ export function ArticleMeta({
       <span className="ml-auto flex items-center gap-2">
         <button
           onClick={handleShare}
-          className="btn-ghost h-8 px-3 text-xs rounded-lg text-text-muted hover:text-foreground hover:bg-surface transition-colors flex items-center gap-1.5"
+          className="btn-ghost h-8 px-3 text-xs text-foreground/90 hover:text-accent hover:bg-accent transition-colors flex items-center gap-1.5"
           title={copied ? 'Link copied!' : 'Share this article'}
         >
           {copied ? (
-            <span className="text-accent-pale-green font-medium">Copied!</span>
+            <span className="text-accent font-serif font-bold">Copied!</span>
           ) : (
             <>
               <Share2 className={iconSize.sm} aria-hidden="true" />

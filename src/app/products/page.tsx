@@ -41,14 +41,14 @@ export default async function ProductsPage() {
     }));
 
     return (
-      <div className="section-spacing-tight">
+      <div className="section-spacing">
         <div className="container-homepage">
-          <div className="text-center max-w-3xl mx-auto mb-16 reveal">
+          <div className="text-center max-w-3xl mx-auto mb-20 reveal">
             <div className="eyebrow mb-4">Products</div>
-            <h1 className="text-[52px] sm:text-[64px] font-medium tracking-[-0.04em] leading-[1.05] mb-6" style={{ fontFamily: 'var(--font-serif)' }}>
+            <h1 className="text-[52px] sm:text-[64px] font-serif font-bold tracking-[-0.04em] leading-[1.05] mb-6 text-foreground" style={{ fontFamily: 'var(--font-serif)' }}>
               Browse Products
             </h1>
-            <p className="text-lg text-text-muted leading-[1.7] text-pretty">
+            <p className="text-lg text-foreground leading-[1.7] text-pretty">
               Explore documentation and guides for all OMIX products.
             </p>
           </div>
@@ -59,14 +59,14 @@ export default async function ProductsPage() {
   } catch (error) {
     console.error('Failed to load products:', error);
     return (
-      <div className="section-spacing-tight">
+      <div className="section-spacing">
         <div className="container-homepage">
-          <div className="text-center max-w-3xl mx-auto mb-16 reveal">
+          <div className="text-center max-w-3xl mx-auto mb-20 reveal">
             <div className="eyebrow mb-4">Products</div>
-            <h1 className="text-[52px] sm:text-[64px] font-medium tracking-[-0.04em] leading-[1.05] mb-6" style={{ fontFamily: 'var(--font-serif)' }}>
+            <h1 className="text-[52px] sm:text-[64px] font-serif font-bold tracking-[-0.04em] leading-[1.05] mb-6 text-foreground" style={{ fontFamily: 'var(--font-serif)' }}>
               Browse Products
             </h1>
-            <p className="text-lg text-text-muted leading-[1.7] text-pretty">
+            <p className="text-lg text-foreground leading-[1.7] text-pretty">
               Explore documentation and guides for all OMIX products.
             </p>
           </div>

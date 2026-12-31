@@ -1,7 +1,6 @@
 import { db } from '@/lib/db';
 import { categories, articles, products } from '@/db/schema';
 import { eq, desc, sql, and } from 'drizzle-orm';
-import { CategoryCards } from '@/components/home/category-cards';
 import { PopularArticles } from '@/components/home/popular-articles';
 import { ContactCTA } from '@/components/home/contact-cta';
 import Link from 'next/link';
@@ -66,7 +65,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       .orderBy(desc(articles.publishedAt))
       .limit(20);
 
-    const formattedArticles: ProductArticle[] = articlesData.map((a) => ({
+    const formattedArticles = articlesData.map((a) => ({
       ...a,
       viewCount: Number(a.viewCount),
       product: a.product?.name ? { name: a.product.name, slug: a.product.slug } : { name: 'Unknown', slug: 'unknown' },
@@ -74,24 +73,24 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     }));
 
     return (
-      <div className="pt-12 sm:pt-16 pb-4">
+      <div className="pt-12 sm:pt-16 pb-4 section-spacing">
         <div className="container-homepage mb-12">
-          <div className="flex flex-col md:flex-row md:items-center gap-8 mb-10">
+          <div className="flex flex-col md:flex-row md:items-center gap-8 mb-10 reveal">
             <div>
-              <nav className="flex items-center gap-2 text-sm text-text-muted mb-4" aria-label="Breadcrumb">
-                <Link href="/categories" className="hover:text-foreground transition-colors">Categories</Link>
-                <span aria-hidden="true">/</span>
-                <span className="font-medium text-foreground">{category.name}</span>
+              <nav className="flex items-center gap-2 text-base text-foreground mb-4" aria-label="Breadcrumb">
+                <Link href="/categories" className="hover:text-accent transition-colors text-foreground wobbly-md border-2 border-transparent hover:border-accent px-3 py-1">Categories</Link>
+                <span className="text-foreground" aria-hidden="true">/</span>
+                <span className="font-serif font-bold text-foreground">{category.name}</span>
               </nav>
-              <h1 className="text-[44px] sm:text-[56px] font-medium tracking-[-0.04em] leading-[1.1]" style={{ fontFamily: 'var(--font-serif)' }}>
+              <h1 className="text-[44px] sm:text-[56px] font-serif font-bold tracking-[-0.04em] leading-[1.1] text-foreground" style={{ fontFamily: 'var(--font-serif)' }}>
                 {category.name}
               </h1>
-              {category.description && <p className="text-base text-text-muted mt-3 leading-[1.6] max-w-[50ch]">{category.description}</p>}
+              {category.description && <p className="text-base text-foreground leading-[1.6] max-w-[50ch] mt-3">{category.description}</p>}
             </div>
             {category.productId && (
               <Link
                 href={`/products/${category.productSlug}`}
-                className="text-sm font-medium text-text-muted hover:text-foreground transition-colors flex items-center gap-1 self-start md:self-center"
+                className="text-base font-sans font-bold text-foreground hover:text-accent transition-colors flex items-center gap-1 self-start md:self-center"
               >
                 View product: {category.productName}
               </Link>
@@ -101,14 +100,17 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
         <section className="section-spacing" aria-labelledby="articles-heading">
           <div className="container-homepage">
-            <h2 id="articles-heading" className="text-[32px] sm:text-[40px] font-medium tracking-[-0.03em] leading-[1.1] mb-8 sm:mb-10" style={{ fontFamily: 'var(--font-serif)' }}>
+            <div className="eyebrow mb-4">Articles in {category.name}</div>
+            <h2 id="articles-heading" className="text-[32px] sm:text-[40px] font-serif font-bold tracking-[-0.03em] leading-[1.1] mb-10 text-foreground" style={{ fontFamily: 'var(--font-serif)' }}>
               Articles in {category.name}
             </h2>
             <PopularArticles articles={formattedArticles} />
           </div>
         </section>
 
-        <ContactCTA />
+        <div className="mt-20 reveal">
+          <ContactCTA />
+        </div>
       </div>
     );
   } catch (error) {

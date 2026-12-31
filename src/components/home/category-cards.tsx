@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ArrowRight, BookOpen, Shield, Zap, CreditCard, Plug2, AlertTriangle, Lock, HelpCircle } from 'lucide-react';
 import { iconSize } from '@/lib/icons';
@@ -39,7 +39,7 @@ export function CategoryCards({ categories }: CategoryCardsProps) {
             <div className="eyebrow mb-3">Categories</div>
             <h2
               id="categories-heading"
-              className="text-[40px] sm:text-[48px] font-medium tracking-[-0.03em] leading-[1.1]"
+              className="text-[40px] sm:text-[48px] font-serif font-bold tracking-[-0.03em] leading-[1.1] text-foreground"
               style={{ fontFamily: 'var(--font-serif)' }}
             >
               Browse by Category
@@ -47,34 +47,31 @@ export function CategoryCards({ categories }: CategoryCardsProps) {
           </div>
           <Link
             href="/categories"
-            className="text-sm font-medium text-text-muted hover:text-foreground transition-colors self-end"
+            className="text-base font-sans text-foreground hover:text-accent transition-colors self-end wobbly-md border-2 border-transparent hover:border-accent px-4 py-1"
           >
             View all
             <ArrowRight className={`${iconSize.xs} ml-1 inline-block transition-transform group-hover:translate-x-0.5`} aria-hidden="true" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-6">
           {categories.map((category, index) => {
             const Icon = categoryIcons[category.slug] || HelpCircle;
             return (
               <Link key={category.id} href={`/categories/${category.slug}`} className="group reveal" style={{ '--index': index } as React.CSSProperties}>
-                <div className="card-shell h-full group-hover:border-foreground/20">
-                  <div className="card-core h-full p-5 sm:p-6 text-center">
-                    <div
-                      className="flex-shrink-0 w-11 h-11 rounded-lg flex items-center justify-center mx-auto bg-canvas-warm border border-border"
-                      style={{ transition: 'background-color var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out)' }}
-                    >
+                <Card className="h-full group-hover:border-accent hover:shadow-hard hover:rotate-1">
+                  <div className="p-5 sm:p-6 text-center">
+                    <div className="flex-shrink-0 w-12 h-12 wobbly-md flex items-center justify-center mx-auto bg-card border-2 border-border">
                       <Icon className={`${iconSize.lg} text-foreground`} aria-hidden="true" />
                     </div>
-                    <h3 className="mt-3 font-medium text-sm text-foreground group-hover:text-foreground/70 transition-colors line-clamp-1">
+                    <h3 className="mt-3 font-serif font-bold text-lg text-foreground group-hover:text-accent transition-colors line-clamp-1">
                       {category.name}
                     </h3>
-                    <span className="mt-2 tag tag-green inline-block">
+                    <Badge variant="green" className="mt-2 inline-block">
                       {category.articleCount} articles
-                    </span>
+                    </Badge>
                   </div>
-                </div>
+                </Card>
               </Link>
             );
           })}

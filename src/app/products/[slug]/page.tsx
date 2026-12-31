@@ -110,6 +110,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           product: { name: products.name, slug: products.slug },
           category: { name: categories.name, slug: categories.slug },
           readingTime: articles.readingTime,
+          viewCount: sql<number>`COALESCE((SELECT COUNT(*) FROM article_views WHERE article_id = ${articles.id}), 0)::int`,
           updatedAt: articles.updatedAt,
         })
         .from(articles)
@@ -141,7 +142,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
     const formattedRecent = recentData.map((a) => ({
       ...a,
-      viewCount: 0,
+      viewCount: Number(a.viewCount),
       updatedAt: a.updatedAt,
       product: a.product?.name ? { name: a.product.name, slug: a.product.slug } : { name: 'Unknown', slug: 'unknown' },
       category: a.category?.name ? { name: a.category.name, slug: a.category.slug } : null,
@@ -150,23 +151,23 @@ export default async function ProductPage({ params }: ProductPageProps) {
     const Icon = productIcons[product.slug] || Building2;
 
     return (
-      <div className="pt-12 sm:pt-16 pb-4">
+      <div className="pt-12 sm:pt-16 pb-4 section-spacing">
         <div className="container-homepage mb-12">
-          <div className="flex flex-col md:flex-row md:items-center gap-8 mb-10">
+          <div className="flex flex-col md:flex-row md:items-center gap-8 mb-10 reveal">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-[10px] flex items-center justify-center bg-canvas-warm border border-border">
+              <div className="w-14 h-14 wobbly-md flex items-center justify-center bg-card border-2 border-border shadow-hard">
                 <Icon className={`${iconSize.xl} text-foreground`} aria-hidden="true" />
               </div>
               <div>
-                <h1 className="text-[44px] sm:text-[56px] font-medium tracking-[-0.04em] leading-[1.1]" style={{ fontFamily: 'var(--font-serif)' }}>
+                <h1 className="text-[44px] sm:text-[56px] font-serif font-bold tracking-[-0.04em] leading-[1.1] text-foreground" style={{ fontFamily: 'var(--font-serif)' }}>
                   {product.name}
                 </h1>
-                <p className="text-base text-text-muted mt-2 leading-[1.6] max-w-[45ch]">
+                <p className="text-base text-foreground leading-[1.6] max-w-[45ch] mb-4">
                   {product.description || 'Documentation and guides for this product.'}
                 </p>
               </div>
             </div>
-            <Link href="/products" className="text-sm font-medium text-text-muted hover:text-foreground transition-colors flex items-center gap-1 self-start md:self-center">
+            <Link href="/products" className="text-base font-sans font-bold text-foreground hover:text-accent transition-colors flex items-center gap-1 self-start md:self-center">
               ← Back to products
             </Link>
           </div>
@@ -175,7 +176,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
         {formattedFeatured.length > 0 && (
           <section className="section-spacing" aria-labelledby="featured-heading">
             <div className="container-homepage">
-              <h2 id="featured-heading" className="text-[32px] sm:text-[40px] font-medium tracking-[-0.03em] leading-[1.1] mb-8 sm:mb-10" style={{ fontFamily: 'var(--font-serif)' }}>
+              <div className="eyebrow mb-4">Featured Guides</div>
+              <h2 id="featured-heading" className="text-[32px] sm:text-[40px] font-serif font-bold tracking-[-0.03em] leading-[1.1] mb-10 text-foreground" style={{ fontFamily: 'var(--font-serif)' }}>
                 Featured Guides
               </h2>
               <PopularArticles articles={formattedFeatured} />
@@ -186,7 +188,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
         {formattedCategories.length > 0 && (
           <section className="section-spacing" aria-labelledby="cats-heading">
             <div className="container-homepage">
-              <h2 id="cats-heading" className="text-[32px] sm:text-[40px] font-medium tracking-[-0.03em] leading-[1.1] mb-8 sm:mb-10" style={{ fontFamily: 'var(--font-serif)' }}>
+              <div className="eyebrow mb-4">Categories</div>
+              <h2 id="cats-heading" className="text-[32px] sm:text-[40px] font-serif font-bold tracking-[-0.03em] leading-[1.1] mb-10 text-foreground" style={{ fontFamily: 'var(--font-serif)' }}>
                 Categories
               </h2>
               <CategoryCards categories={formattedCategories} />
@@ -197,7 +200,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
         {formattedPopular.length > 0 && (
           <section className="section-spacing" aria-labelledby="pop-heading">
             <div className="container-homepage">
-              <h2 id="pop-heading" className="text-[32px] sm:text-[40px] font-medium tracking-[-0.03em] leading-[1.1] mb-8 sm:mb-10" style={{ fontFamily: 'var(--font-serif)' }}>
+              <div className="eyebrow mb-4">Popular Articles</div>
+              <h2 id="pop-heading" className="text-[32px] sm:text-[40px] font-serif font-bold tracking-[-0.03em] leading-[1.1] mb-10 text-foreground" style={{ fontFamily: 'var(--font-serif)' }}>
                 Popular Articles
               </h2>
               <PopularArticles articles={formattedPopular} />
@@ -208,7 +212,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
         {formattedRecent.length > 0 && (
           <section className="section-spacing" aria-labelledby="recent-heading">
             <div className="container-homepage">
-              <h2 id="recent-heading" className="text-[32px] sm:text-[40px] font-medium tracking-[-0.03em] leading-[1.1] mb-8 sm:mb-10" style={{ fontFamily: 'var(--font-serif)' }}>
+              <div className="eyebrow mb-4">Recently Updated</div>
+              <h2 id="recent-heading" className="text-[32px] sm:text-[40px] font-serif font-bold tracking-[-0.03em] leading-[1.1] mb-10 text-foreground" style={{ fontFamily: 'var(--font-serif)' }}>
                 Recently Updated
               </h2>
               <RecentlyUpdated articles={formattedRecent} />
@@ -216,7 +221,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </section>
         )}
 
-        <ContactCTA />
+        <div className="mt-20 reveal">
+          <ContactCTA />
+        </div>
       </div>
     );
   } catch (error) {

@@ -3,7 +3,6 @@ import { articles, products, categories } from '@/db/schema';
 import { eq, desc, sql, and } from 'drizzle-orm';
 import { PopularArticles } from '@/components/home/popular-articles';
 import Link from 'next/link';
-import type { ProductArticle } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,7 +38,7 @@ export default async function ArticlesPage() {
       .orderBy(desc(articles.publishedAt))
       .limit(50);
 
-    const formattedArticles: ProductArticle[] = articlesData.map((a) => ({
+    const formattedArticles = articlesData.map((a) => ({
       ...a,
       viewCount: Number(a.viewCount),
       product: a.product?.name ? { name: a.product.name, slug: a.product.slug } : { name: 'Unknown', slug: 'unknown' },
@@ -47,19 +46,19 @@ export default async function ArticlesPage() {
     }));
 
     return (
-      <div className="section-spacing-tight">
+      <div className="section-spacing">
         <div className="container-homepage">
-          <div className="text-center max-w-3xl mx-auto mb-16 reveal">
+          <div className="text-center max-w-3xl mx-auto mb-20 reveal">
             <div className="eyebrow mb-4">Articles</div>
-            <h1 className="text-[52px] sm:text-[64px] font-medium tracking-[-0.04em] leading-[1.05] mb-6" style={{ fontFamily: 'var(--font-serif)' }}>
+            <h1 className="text-[52px] sm:text-[64px] font-serif font-bold tracking-[-0.04em] leading-[1.05] mb-6 text-foreground" style={{ fontFamily: 'var(--font-serif)' }}>
               All Articles
             </h1>
-            <p className="text-lg text-text-muted leading-[1.7] text-pretty">
+            <p className="text-lg text-foreground leading-[1.7] text-pretty">
               Browse all published help articles across OMIX products.
             </p>
           </div>
 
-          <section className="section-spacing-tight" aria-labelledby="articles-heading">
+          <section className="section-spacing" aria-labelledby="articles-heading">
             <div className="container-homepage">
               <PopularArticles articles={formattedArticles} />
             </div>
@@ -70,14 +69,14 @@ export default async function ArticlesPage() {
   } catch (error) {
     console.error('Failed to load articles:', error);
     return (
-      <div className="section-spacing-tight">
+      <div className="section-spacing">
         <div className="container-homepage">
-          <div className="text-center max-w-3xl mx-auto mb-16 reveal">
+          <div className="text-center max-w-3xl mx-auto mb-20 reveal">
             <div className="eyebrow mb-4">Articles</div>
-            <h1 className="text-[52px] sm:text-[64px] font-medium tracking-[-0.04em] leading-[1.05] mb-6" style={{ fontFamily: 'var(--font-serif)' }}>
+            <h1 className="text-[52px] sm:text-[64px] font-serif font-bold tracking-[-0.04em] leading-[1.05] mb-6 text-foreground" style={{ fontFamily: 'var(--font-serif)' }}>
               All Articles
             </h1>
-            <p className="text-lg text-text-muted leading-[1.7] text-pretty">
+            <p className="text-lg text-foreground leading-[1.7] text-pretty">
               Browse all published help articles across OMIX products.
             </p>
           </div>
