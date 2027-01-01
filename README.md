@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OMIX Help Center
 
-## Getting Started
+The official field manual for the OMIX product family — **Aide** (offline-first POS),
+**Bro** (privacy-first messaging) and **OMIX Websites** (website builder).
 
-First, run the development server:
+Live at [help.omixsystems.store](https://help.omixsystems.store).
+
+Built with Next.js 16 (App Router), Tailwind CSS v4 and TypeScript. All editorial
+content lives in `src/content/*` as typed data (content-as-code), so every page is
+statically rendered and the site works without a database.
+
+## Quick start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+npx tsc --noEmit  # type-check
+npm run build     # production build
+npm run start     # serve the production build
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Documentation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- [`AGENTS.md`](./AGENTS.md) — repository map, content workflow, conventions,
+  verification checklist and the production deploy flow (Vercel account/project).
+- [`DESIGN.md`](./DESIGN.md) — the hand-drawn "field notebook" design system and each
+  page's layout composition.
+- [`PRD.md`](./PRD.md) — product requirements, scope, content inventory, non-functional
+  requirements and roadmap.
 
-## Learn More
+## Editing content
 
-To learn more about Next.js, take a look at the following resources:
+- Add/edit guides in `src/content/articles/aide.ts`, `bro.ts`, `websites.ts`.
+- Topics live in `src/content/categories.ts`; products in `src/content/products.ts`;
+  site copy, FAQs and links in `src/content/site.ts`.
+- Article bodies use a typed block schema rendered by
+  `src/components/content/article-renderer.tsx`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Production is deployed with the Vercel CLI from this directory (Git is not linked):
 
-## Deploy on Vercel
+```bash
+/home/marvel/npm-global/bin/vercel --prod
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [`AGENTS.md`](./AGENTS.md#deployment) for account, project, environment variables
+and verification steps.

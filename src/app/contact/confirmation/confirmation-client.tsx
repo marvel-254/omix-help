@@ -2,79 +2,73 @@
 
 import * as React from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Card } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { CheckCircle, Mail, Clock, Shield, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
-import { iconSize } from '@/lib/icons';
+import { CheckCircle2, Mail, Clock, ArrowRight, BookOpen } from 'lucide-react';
 
 export function ConfirmationPage() {
   const searchParams = useSearchParams();
-  const referenceNumber = searchParams.get('ref') || searchParams.get('_id') || searchParams.get('id');
+  const referenceNumber = searchParams.get('ref') || searchParams.get('id');
 
   return (
-    <div className="section-spacing min-h-[60vh] flex items-center">
-      <div className="container-homepage">
-        <div className="max-w-2xl mx-auto text-center">
-          <Card className="reveal p-8 sm:p-12 text-center">
-            <div className="w-16 h-16 wobbly-md flex items-center justify-center mx-auto mb-6 bg-card border-2 border-border">
-              <CheckCircle className={`${iconSize.xl} text-accent`} aria-hidden="true" />
+    <div className="section-spacing">
+      <div className="container-x max-w-2xl">
+        <div className="relative overflow-hidden rounded-[30px] border-[3px] border-ink bg-card p-8 text-center shadow-hard-lg sm:p-12">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-leaf-soft blur-2xl"
+          />
+          <span className="relative mx-auto mb-6 grid h-20 w-20 place-items-center rounded-[26px] border-[3px] border-ink bg-leaf-soft shadow-hard">
+            <CheckCircle2 className="h-10 w-10 text-leaf" />
+          </span>
+          <span className="eyebrow eyebrow-sun relative">Message received</span>
+          <h1 className="relative mt-4 font-serif text-[2.2rem] font-bold leading-[1.05] sm:text-[3rem]">
+            Thanks — we’ve got it.
+          </h1>
+          <p className="relative mx-auto mt-4 max-w-md text-lg leading-relaxed text-ink-soft">
+            Your request landed with the OMIX support team. We usually reply within one business
+            day from <span className="font-bold text-ink">omixsystems@gmail.com</span>.
+          </p>
+
+          {referenceNumber && (
+            <div className="relative mx-auto mt-7 inline-flex flex-col items-center rounded-2xl border-[2.5px] border-ink bg-cream px-6 py-4 shadow-hard-sm">
+              <span className="text-xs font-bold uppercase tracking-[0.16em] text-ink-soft">
+                Your reference
+              </span>
+              <span className="mt-1 font-serif text-2xl font-bold tracking-wide">
+                {referenceNumber}
+              </span>
             </div>
+          )}
 
-            <h1 className="text-[32px] sm:text-[40px] font-serif font-bold tracking-[-0.03em] leading-[1.1] mb-4 text-foreground" style={{ fontFamily: 'var(--font-serif)' }}>
-              Request Submitted Successfully
-            </h1>
-
-            <p className="text-base text-foreground mb-8 max-w-md mx-auto leading-[1.6]">
-              Thank you for contacting OMIX Support. We've received your request and will get back to you shortly.
-            </p>
-
-            {referenceNumber && (
-              <div className="wobbly-md p-6 mb-8 bg-muted border-2 border-border shadow-hard flex flex-col items-center">
-                <div className="flex items-center justify-center gap-2 mb-3">
-                  <Shield className={`${iconSize.md} text-accent`} aria-hidden="true" />
-                  <span className="text-base font-sans font-bold text-foreground">Your Reference</span>
-                </div>
-                <Badge variant="red" className="text-base px-4 py-2 font-sans font-bold text-accent-foreground bg-accent border-2 border-border">
-                  {referenceNumber}
-                </Badge>
-                <p className="text-sm text-foreground/80 mt-3">
-                  Please save this reference for future correspondence.
-                </p>
-              </div>
-            )}
-
-            <div className="grid grid-cols-3 gap-6 mb-8 text-center">
+          <div className="relative mt-8 grid gap-3 border-t-2 border-dashed border-ink/15 pt-7 text-left sm:grid-cols-2">
+            <div className="flex items-start gap-3 rounded-2xl border-2 border-ink/15 bg-cream p-4">
+              <Mail className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
               <div>
-                <div className="flex items-center justify-center gap-1 text-foreground mb-1.5">
-                  <Mail className={iconSize.sm} aria-hidden="true" />
+                <div className="font-serif font-bold">Check your inbox</div>
+                <div className="text-sm text-ink-soft">
+                  We reply from omixsystems@gmail.com — check spam if it’s quiet.
                 </div>
-                <p className="font-serif font-bold text-foreground">Email confirmation</p>
-                <p className="text-sm text-foreground">Sent to your email</p>
-              </div>
-              <div>
-                <div className="flex items-center justify-center gap-1 text-foreground mb-1.5">
-                  <Clock className={iconSize.sm} aria-hidden="true" />
-                </div>
-                <p className="font-serif font-bold text-foreground">Response time</p>
-                <p className="text-sm text-foreground">Under 24 hours</p>
-              </div>
-              <div>
-                <div className="flex items-center justify-center gap-1 text-foreground mb-1.5">
-                  <Shield className={`${iconSize.sm} text-accent`} aria-hidden="true" />
-                </div>
-                <p className="font-serif font-bold text-foreground">Priority</p>
-                <p className="text-sm text-foreground">Standard</p>
               </div>
             </div>
-
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/" className="text-base font-sans font-bold text-foreground hover:text-accent transition-colors flex items-center gap-1">
-                <ArrowRight className={iconSize.sm} aria-hidden="true" />
-                Back to Help Center
-              </Link>
+            <div className="flex items-start gap-3 rounded-2xl border-2 border-ink/15 bg-cream p-4">
+              <Clock className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+              <div>
+                <div className="font-serif font-bold">Need it faster?</div>
+                <div className="text-sm text-ink-soft">
+                  WhatsApp +254 682 136 49 for urgent, time-sensitive issues.
+                </div>
+              </div>
             </div>
-          </Card>
+          </div>
+
+          <div className="relative mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link href="/articles" className="btn-base btn-ink-hand text-lg">
+              <BookOpen className="h-5 w-5" /> Browse guides
+            </Link>
+            <Link href="/" className="btn-base btn-primary-hand text-lg">
+              Back to Help Center <ArrowRight className="h-5 w-5" />
+            </Link>
+          </div>
         </div>
       </div>
     </div>

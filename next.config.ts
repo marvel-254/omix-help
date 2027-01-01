@@ -1,10 +1,5 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
-const nextConfig: NextConfig = {
-  // Enable experimental features for tailwindcss v4
-  experimental: {
-    // This may help with CSS loading
-  },
-};
+const nextConfig: NextConfig = {};
 
 export default nextConfig;
