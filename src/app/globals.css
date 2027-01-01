@@ -385,6 +385,17 @@ body {
   border-color: var(--color-secondary);
 }
 
+/* Ghost button: transparent, text-colored border; fills on hover */
+.btn-ghost-hand {
+  background-color: transparent;
+  color: var(--color-foreground);
+  border: 2px solid transparent;
+}
+.btn-ghost-hand:hover {
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-hard);
+}
+
 /* ===== Inputs (hand-drawn) ===== */
 input, textarea, select {
   background-color: var(--color-card);
@@ -659,8 +670,3 @@ input:focus, textarea:focus, select:focus {
 
 /* Text balance */
 .text-balance { text-wrap: balance; }
-
-/* Legacy class aliases kept for compatibility */
-.btn-primary { @apply btn-base btn-primary-hand; }
-.btn-secondary { @apply btn-base btn-secondary-hand; }
-.card-shell-legacy { @apply card-shell; }

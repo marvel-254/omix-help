@@ -5,7 +5,7 @@ import { Slot } from '@radix-ui/react-slot';
 import { cn } from '@/lib/utils';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary';
+  variant?: 'primary' | 'secondary' | 'ghost';
   size?: 'default' | 'sm' | 'lg' | 'icon';
   asChild?: boolean;
 }
@@ -20,6 +20,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           {
             'btn-primary-hand': variant === 'primary',
             'btn-secondary-hand': variant === 'secondary',
+            'btn-ghost-hand': variant === 'ghost',
             'px-4 py-2 text-base': size === 'default',
             'px-3 py-1.5 text-sm': size === 'sm',
             'px-6 py-3 text-lg': size === 'lg',
